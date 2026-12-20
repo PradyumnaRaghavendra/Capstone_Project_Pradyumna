@@ -283,27 +283,78 @@
 
 ---
 
-## Open Questions
+## 2026-12-20 (Cont'd) — Full Infrastructure Build
 
-1. **Paper source**: ArXiv only, or mix in textbooks/course materials?
-2. **Citation format**: Will the test papers use consistent citation format (e.g., APA inline)?
-3. **Retrieval mechanism**: Embedding-based (more sophisticated) or keyword search (simpler, more transparent)?
-4. **Multi-stage verification**: Should we verify not just that citations exist, but that they're in the *right context*?
+**Completed**:
+- Core modules: paper_loader.py, citation_extractor.py, verifier.py, qa_agent.py
+- Test harnesses: benchmark, citation verification, fabrication break attempts
+- Baseline comparison (keyword search) for validation
+- Full audit orchestration (runs all validation steps)
+- Unit tests for core modules (test_core_modules.py with pytest)
+- Comprehensive documentation:
+  - SETUP.md (getting started, troubleshooting)
+  - DATA_SOURCES.md (where to find papers, download scripts)
+  - portfolio/CASE_STUDY_TEMPLATE.md (hiring manager case study)
+- Sample benchmark.json with 5 test cases
+- .gitignore, requirements.txt configured
+
+**Code Quality**:
+- All modules use type hints
+- Docstrings on all public functions
+- Error handling for missing files, timeouts, authentication
+- Modular design: each module has single responsibility
+
+**Testing Strategy**:
+- Unit tests (no Claude calls needed) pass locally
+- Integration tests require Claude CLI + papers
+- Full audit runs benchmark → verify → break attempts
+- Comparison against baseline shows improvement metric
+
+**Commits Made**:
+1. ✅ init: scaffold project structure, README, FRICTIONAL.md
+2. ✅ feat: add test harness, baselines, and documentation
+
+**Status**: Core infrastructure complete. Ready for data collection & honest runs.
 
 ---
 
-## Commits Planned
+## Open Questions
+
+1. **Paper source**: ArXiv only, or mix in textbooks/course materials?
+   - **Decision**: Start with ArXiv (easy access, no paywalls), add 2-3 synthetic papers for edge cases
+2. **Citation format**: Will test papers use consistent citation format?
+   - **Decision**: Accept any format; verifier uses substring match (format-agnostic)
+3. **Retrieval mechanism**: Embedding-based vs keyword search?
+   - **Decision**: Start with keyword search (simpler, more transparent); embedding optional future improvement
+4. **Multi-stage verification**: Beyond existence, verify context?
+   - **Decision**: Version 1 = substring match (what we built); semantic verification is future work
+
+---
+
+## Commits Completed
 
 ```
-1. init: scaffold project structure, README, FRICTIONAL.md
-2. recipes: add QA_RECIPE.md and QA_SYSTEM.card.md (two-customer pair)
-3. feat: paper loader and citation extractor
-4. feat: Q&A agent with Claude integration
-5. test: benchmark test harness and verification suite
-6. data: test papers and annotated Q&A dataset
-7. test: baseline comparison and fabrication break attempts
-8. docs: validation report and RUN_LOG.md
-9. portfolio: case study for employers
-10. video: explainer video recording and link
+✅ 1. init: scaffold project structure, README, FRICTIONAL.md
+✅ 2. feat: add test harness, baselines, and documentation
+⏳ 3. data: add test papers and annotated Q&A dataset
+⏳ 4. test: run first honest benchmark
+⏳ 5. docs: validation report and RUN_LOG.md updates
+⏳ 6. portfolio: finalized case study
+⏳ 7. video: explainer video recording
+⏳ 8. final: PR ready for review
 ```
+
+---
+
+## Next Steps (Priority Order)
+
+1. **Download 5-10 test papers** from ArXiv (see DATA_SOURCES.md for scripts)
+2. **Expand benchmark.json** with 20-30 test cases (3 per paper)
+3. **Run first honest benchmark** via `python tests/test_qa_system.py`
+4. **Verify citations** via `python tests/verify_citations.py`
+5. **Run full audit** via `python tests/full_audit.py --papers ... --dataset ... --output ...`
+6. **Document results** in RUN_LOG.md with actual metrics
+7. **Write portfolio piece** using real validation results
+8. **Record explainer video** with live uncut run
+9. **Final checks** (privacy gate, honesty gate) before PR
 
