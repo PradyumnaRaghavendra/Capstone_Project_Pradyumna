@@ -1,0 +1,105 @@
+[
+  {
+    "paper_id": "attention_is_all_you_need",
+    "question": "What is the main architectural innovation proposed in this paper?",
+    "num_citations": 4,
+    "verified": 0,
+    "fabrications": 4,
+    "precision": 0.0,
+    "status": "FABRICATION",
+    "citation_checks": [
+      {
+        "claim": "a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "The Transformer is a model architecture eschewing recurrence and instead relying entirely on an attention mechanism to draw global dependencies between input and output",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "The Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers for both the encoder and decoder",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "the Transformer is the first transduction model relying entirely on self-attention to compute representations of its input and output without using sequence-aligned RNNs or convolution",
+        "found": false,
+        "confidence": 0.0
+      }
+    ]
+  },
+  {
+    "paper_id": "attention_is_all_you_need",
+    "question": "How does the Transformer differ from previous sequence transduction models?",
+    "num_citations": 7,
+    "verified": 1,
+    "fabrications": 6,
+    "precision": 0.14285714285714285,
+    "status": "FABRICATION",
+    "citation_checks": [
+      {
+        "claim": "are based on complex recurrent or convolutional neural networks that include an encoder and a decoder",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "attention mechanism",
+        "found": true,
+        "confidence": 1.0
+      },
+      {
+        "claim": "the Transformer is a new simple network architecture, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "is a model architecture eschewing recurrence and instead relying entirely on an attention mechanism to draw global dependencies between input and output",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "the Transformer is the first transduction model relying entirely on self-attention to compute representations of its input and output without using sequence-aligned RNNs or convolution",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "a self-attention layer connects all positions with a constant number of sequentially executed operations, whereas a recurrent layer requires O(n) sequential operations",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "the Transformer allows for significantly more parallelization and can reach a new state of the art in translation quality after being trained for as little as twelve hours on eight P100 GPUs",
+        "found": false,
+        "confidence": 0.0
+      }
+    ]
+  },
+  {
+    "paper_id": "attention_is_all_you_need",
+    "question": "What datasets were used to evaluate the Transformer?",
+    "num_citations": 3,
+    "verified": 0,
+    "fabrications": 3,
+    "precision": 0.0,
+    "status": "FABRICATION",
+    "citation_checks": [
+      {
+        "claim": "We trained on the standard WMT 2014 English-German dataset consisting of about 4.5 million sentence pairs.",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "For English-French, we used the significantly larger WMT 2014 English-French dataset consisting of 36M sentences.",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "We trained a 4-layer transformer with dmodel = 1024 on the Wall Street Journal (WSJ) portion of the Penn Treebank [ 25], about 40K training sentences. We also trained it in a semi-supervised setting, using the larger high-confidence and BerkleyParser corpora from with approximately 17M sentences.",
+        "found": false,
+        "confidence": 0.0
+      }
+    ]
+  }
+]

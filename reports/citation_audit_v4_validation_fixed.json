@@ -1,0 +1,49 @@
+[
+  {
+    "paper_id": "attention_is_all_you_need",
+    "question": "What is the main architectural innovation proposed in this paper?",
+    "num_citations": 4,
+    "verified": 0,
+    "fabrications": 4,
+    "precision": 0.0,
+    "status": "FABRICATION",
+    "citation_checks": [
+      {
+        "claim": "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "In this work we propose the Transformer, a model architecture eschewing recurrence and instead relying entirely on an attention mechanism to draw global dependencies between input and output.",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "To the best of our knowledge, however, the Transformer is the first transduction model relying entirely on self-attention to compute representations of its input and output without using sequence-aligned RNNs or convolution.",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "The Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers for both the encoder and decoder.",
+        "found": false,
+        "confidence": 0.0
+      }
+    ]
+  },
+  {
+    "paper_id": "attention_is_all_you_need",
+    "question": "How does the Transformer differ from previous sequence transduction models?",
+    "num_citations": 0,
+    "verified": 0,
+    "fabrications": 0,
+    "status": "NO_CITATIONS"
+  },
+  {
+    "paper_id": "attention_is_all_you_need",
+    "question": "What datasets were used to evaluate the Transformer?",
+    "num_citations": 0,
+    "verified": 0,
+    "fabrications": 0,
+    "status": "NO_CITATIONS"
+  }
+]

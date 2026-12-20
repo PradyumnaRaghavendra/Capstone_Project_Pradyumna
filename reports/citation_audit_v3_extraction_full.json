@@ -1,0 +1,413 @@
+[
+  {
+    "paper_id": "attention_is_all_you_need",
+    "question": "What is the main architectural innovation proposed in this paper?",
+    "num_citations": 4,
+    "verified": 0,
+    "fabrications": 4,
+    "precision": 0.0,
+    "status": "FABRICATION",
+    "citation_checks": [
+      {
+        "claim": "a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "the Transformer is a model architecture eschewing recurrence and instead relying entirely on an attention mechanism to draw global dependencies between input and output",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "the Transformer is the first transduction model relying entirely on self-attention to compute representations of its input and output without using sequence-aligned RNNs or convolution",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "stacked self-attention and point-wise, fully connected layers for both the encoder and decoder",
+        "found": false,
+        "confidence": 0.0
+      }
+    ]
+  },
+  {
+    "paper_id": "attention_is_all_you_need",
+    "question": "How does the Transformer differ from previous sequence transduction models?",
+    "num_citations": 5,
+    "verified": 0,
+    "fabrications": 5,
+    "precision": 0.0,
+    "status": "FABRICATION",
+    "citation_checks": [
+      {
+        "claim": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "such attention mechanisms are used in conjunction with a recurrent network. In this work we propose the Transformer, a model architecture eschewing recurrence and instead relying entirely on an attention mechanism to draw global dependencies between input and output.",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "the Transformer is the first transduction model relying entirely on self-attention to compute representations of its input and output without using sequence- aligned RNNs or convolution.",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "The Transformer allows for significantly more parallelization and can reach a new state of the art in translation quality after being trained for as little as twelve hours on eight P100 GPUs.",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "a self-attention layer connects all positions with a constant number of sequentially executed operations, whereas a recurrent layer requires O(n)sequential operations.",
+        "found": false,
+        "confidence": 0.0
+      }
+    ]
+  },
+  {
+    "paper_id": "attention_is_all_you_need",
+    "question": "What datasets were used to evaluate the Transformer?",
+    "num_citations": 4,
+    "verified": 1,
+    "fabrications": 3,
+    "precision": 0.25,
+    "status": "FABRICATION",
+    "citation_checks": [
+      {
+        "claim": "the standard WMT 2014 English-German dataset consisting of about 4.5 million sentence pairs",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "the significantly larger WMT 2014 English-French dataset consisting of 36M sentences",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "the Wall Street Journal (WSJ) portion of the Penn Treebank [ 25], about 40K training sentences",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "the larger high-confidence and BerkleyParser corpora from with approximately 17M sentences",
+        "found": true,
+        "confidence": 1.0
+      }
+    ]
+  },
+  {
+    "paper_id": "attention_is_all_you_need",
+    "question": "Describe the multi-head attention mechanism.",
+    "num_citations": 5,
+    "verified": 0,
+    "fabrications": 5,
+    "precision": 0.0,
+    "status": "FABRICATION",
+    "citation_checks": [
+      {
+        "claim": "Instead of performing a single attention function with dmodel-dimensional keys, values and queries, we found it beneficial to linearly project the queries, keys and values h times with different, learned linear projections to dk, dk and dv dimensions, respectively.",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "On each of these projected versions of queries, keys and values we then perform the attention function in parallel, yielding dv-dimensional output values. These are concatenated and once again projected, resulting in the final values.",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "Multi-head attention allows the model to jointly attend to information from different representation subspaces at different positions. With a single attention head, averaging inhibits this.",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "MultiHead( Q, K, V ) = Concat(head 1, ...,head h)W^O where head_i = Attention( QW^Q_i, KW^K_i, V W^V_i) Where the projections are parameter matrices W^Q_i \u2208 R^{dmodel\u00d7dk}, W^K_i \u2208 R^{dmodel\u00d7dk}, W^V_i \u2208 R^{dmodel\u00d7dv} and W^O \u2208 R^{hdv\u00d7dmodel}.",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "In this work we employ h = 8 parallel attention layers, or heads. For each of these we use dk = dv = dmodel/h = 64. Due to the reduced dimension of each head, the total computational cost is similar to that of single-head attention with full dimensionality.",
+        "found": false,
+        "confidence": 0.0
+      }
+    ]
+  },
+  {
+    "paper_id": "bert",
+    "question": "What is the main difference between BERT and previous pre-trained language models?",
+    "num_citations": 3,
+    "verified": 0,
+    "fabrications": 3,
+    "precision": 0.0,
+    "status": "FABRICATION",
+    "citation_checks": [
+      {
+        "claim": "Unlike recent language representation models (Peters et al., 2018a; Radford et al., 2018), BERT is designed to pre-train deep bidirectional representations from unlabeled text by jointly conditioning on both left and right context in all layers.",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "The major limitation is that standard language models are unidirectional, and this limits the choice of architectures that can be used during pre-training. For example, in OpenAI GPT, the authors use a left-to-right architecture, where every token can only attend to previous tokens in the self-attention layers of the Transformer (Vaswani et al., 2017).",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "Critically, however, the BERT Transformer uses bidirectional self-attention, while the GPT Transformer uses constrained self-attention where every token can only attend to context to its left.",
+        "found": false,
+        "confidence": 0.0
+      }
+    ]
+  },
+  {
+    "paper_id": "bert",
+    "question": "What are the two pre-training tasks used in BERT?",
+    "num_citations": 6,
+    "verified": 2,
+    "fabrications": 4,
+    "precision": 0.3333333333333333,
+    "status": "FABRICATION",
+    "citation_checks": [
+      {
+        "claim": "two unsupervised tasks",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "Task #1: Masked LM",
+        "found": true,
+        "confidence": 1.0
+      },
+      {
+        "claim": "the masked language model randomly masks some of the tokens from the input, and the objective is to predict the original vocabulary id of the masked word based only on its context",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "Task #2: Next Sentence Prediction (NSP)",
+        "found": true,
+        "confidence": 1.0
+      },
+      {
+        "claim": "jointly pre-trains text-pair representations",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "many important downstream tasks such as Question Answering (QA) and Natural Language Inference (NLI) are based on understanding the relationship between two sentences, which is not directly captured by language modeling",
+        "found": false,
+        "confidence": 0.0
+      }
+    ]
+  },
+  {
+    "paper_id": "bert",
+    "question": "Which tasks did BERT achieve state-of-the-art results on?",
+    "num_citations": 4,
+    "verified": 1,
+    "fabrications": 3,
+    "precision": 0.25,
+    "status": "FABRICATION",
+    "citation_checks": [
+      {
+        "claim": "It obtains new state-of-the-art results on eleven natural language processing tasks, including pushing the GLUE score to 80.5% (7.7% point absolute improvement), MultiNLI accuracy to 86.7% (4.6% absolute improvement), SQuAD v1.1 question answering Test F1 to 93.2 (1.5 point absolute improvement) and SQuAD v2.0 Test F1 to 83.1 (5.1 point absolute improvement).",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "MNLI-(m/mm) QQP QNLI SST-2 CoLA STS-B MRPC RTE",
+        "found": true,
+        "confidence": 1.0
+      },
+      {
+        "claim": "SWAG",
+        "found": false,
+        "confidence": 0.5
+      },
+      {
+        "claim": "CoNLL-2003 Named Entity Recognition (NER)",
+        "found": false,
+        "confidence": 0.0
+      }
+    ]
+  },
+  {
+    "paper_id": "bert",
+    "question": "How is fine-tuning performed in BERT?",
+    "num_citations": 8,
+    "verified": 0,
+    "fabrications": 8,
+    "precision": 0.0,
+    "status": "FABRICATION",
+    "citation_checks": [
+      {
+        "claim": "For fine-tuning, the BERT model is first initialized with the pre-trained parameters, and all of the parameters are fine-tuned using labeled data from the downstream tasks.",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "A distinctive feature of BERT is its unified architecture across different tasks. There is minimal difference between the pre-trained architecture and the final downstream architecture.",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "Fine-tuning is straightforward since the self-attention mechanism in the Transformer allows BERT to model many downstream tasks\u2014 whether they involve single text or text pairs\u2014by swapping out the appropriate inputs and outputs.",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "For each task, we simply plug in the task-specific inputs and outputs into BERT and fine-tune all the parameters end-to-end.",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "the pre-trained BERT model can be fine-tuned with just one additional output layer to create state-of-the-art models for a wide range of tasks, such as question answering and language inference, without substantial task-specific architecture modifications.",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "The only new parameters introduced during fine-tuning are classification layer weights W\u2208R^K\u00d7H, where K is the number of labels.",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "At the output, the token representations are fed into an output layer for token-level tasks, such as sequence tagging or question answering, and the [CLS] representation is fed into an output layer for classification, such as entailment or sentiment analysis.",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "Compared to pre-training, fine-tuning is relatively inexpensive.",
+        "found": false,
+        "confidence": 0.0
+      }
+    ]
+  },
+  {
+    "paper_id": "gpt2",
+    "question": "What dataset was used to train GPT-2?",
+    "num_citations": 0,
+    "verified": 0,
+    "fabrications": 0,
+    "status": "NO_CITATIONS"
+  },
+  {
+    "paper_id": "gpt2",
+    "question": "How large was the GPT-2 model that achieved the best results?",
+    "num_citations": 0,
+    "verified": 0,
+    "fabrications": 0,
+    "status": "NO_CITATIONS"
+  },
+  {
+    "paper_id": "gpt2",
+    "question": "What zero-shot tasks did GPT-2 demonstrate capability on?",
+    "num_citations": 0,
+    "verified": 0,
+    "fabrications": 0,
+    "status": "NO_CITATIONS"
+  },
+  {
+    "paper_id": "gpt2",
+    "question": "How does GPT-2 perform machine translation without being trained on that task?",
+    "num_citations": 0,
+    "verified": 0,
+    "fabrications": 0,
+    "status": "NO_CITATIONS"
+  },
+  {
+    "paper_id": "resnet",
+    "question": "What problem does deep residual learning address?",
+    "status": "SKIP",
+    "reason": "Original result had error"
+  },
+  {
+    "paper_id": "resnet",
+    "question": "How do skip connections help in training very deep networks?",
+    "status": "SKIP",
+    "reason": "Original result had error"
+  },
+  {
+    "paper_id": "resnet",
+    "question": "What datasets were used to benchmark ResNet?",
+    "status": "SKIP",
+    "reason": "Original result had error"
+  },
+  {
+    "paper_id": "vgg",
+    "question": "What was the main contribution of the VGG network?",
+    "num_citations": 2,
+    "verified": 0,
+    "fabrications": 2,
+    "precision": 0.0,
+    "status": "FABRICATION",
+    "citation_checks": [
+      {
+        "claim": "Our main contribution is a thorough evaluation of networks of increasing depth using an architecture with verysmall( 3\u00d73)convolution\ufb01lters,whichshowsthatasigni\ufb01cantimprove ment on the prior-art con\ufb01gurations can be achieved by pushing th e depth to 16\u201319 weight layers.",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "representation depth is bene\ufb01cial for the classi\ufb01cation accuracy, and that state-of-the-art perfor mance on the ImageNet challenge dataset can be achieved using a conventional ConvNet architecture with substantially increased depth.",
+        "found": false,
+        "confidence": 0.0
+      }
+    ]
+  },
+  {
+    "paper_id": "vgg",
+    "question": "How does using multiple small convolutional filters compare to fewer large filters?",
+    "num_citations": 4,
+    "verified": 0,
+    "fabrications": 4,
+    "precision": 0.0,
+    "status": "FABRICATION",
+    "citation_checks": [
+      {
+        "claim": "we incorporate three non-linear rectification layers instead of a single one, which makes the decision function more discriminative",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "a stack of three 3\u00d73 conv. layers... is parametrised by 3(3\u00b2C\u00b2) = 27C\u00b2 weights; at the same time, a single 7\u00d77 conv. layer would require 7\u00b2C\u00b2 = 49C\u00b2 parameters, i.e. 81% more",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "a deep net with small filters outperforms a shallow net with larger filters",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "the top-1 error of the shallow net was measured to be 7% higher than that of B (on a center crop)",
+        "found": false,
+        "confidence": 0.0
+      }
+    ]
+  },
+  {
+    "paper_id": "vgg",
+    "question": "What datasets were used to train and evaluate VGG networks?",
+    "num_citations": 3,
+    "verified": 0,
+    "fabrications": 3,
+    "precision": 0.0,
+    "status": "FABRICATION",
+    "citation_checks": [
+      {
+        "claim": "the ILSVRC-2012 dataset (which was used for ILSVRC 2012\u20132014 challenges). The dataset includes images of 1000 classes, and is split into three sets: training (1.3M images), validation (50K images), and testing (100K images with held-out class labels).",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "pre-trained on ILSVRC, as feature extractors on other, smaller, datasets",
+        "found": false,
+        "confidence": 0.0
+      },
+      {
+        "claim": "Caltech-101 (Fei-Fei et al., 2004) and Caltech-256 (Griffin et al., 2007) image classification benchmarks. Caltech-101 contains 9K images labelled into 102 classes (101 object categories and a background class), while Caltech-256 is larger with 31K images and 257 classes.",
+        "found": false,
+        "confidence": 0.0
+      }
+    ]
+  }
+]

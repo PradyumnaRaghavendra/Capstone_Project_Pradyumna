@@ -1,0 +1,146 @@
+[
+  {
+    "paper_id": "attention_is_all_you_need",
+    "question": "What is the main architectural innovation proposed in this paper?",
+    "baseline_precision": 0.0,
+    "baseline_passages_searched": 12,
+    "baseline_passages_returned": 3,
+    "baseline_answer_length": 336
+  },
+  {
+    "paper_id": "attention_is_all_you_need",
+    "question": "How does the Transformer differ from previous sequence transduction models?",
+    "baseline_precision": 0.0,
+    "baseline_passages_searched": 12,
+    "baseline_passages_returned": 3,
+    "baseline_answer_length": 336
+  },
+  {
+    "paper_id": "attention_is_all_you_need",
+    "question": "What datasets were used to evaluate the Transformer?",
+    "baseline_precision": 0.0,
+    "baseline_passages_searched": 12,
+    "baseline_passages_returned": 3,
+    "baseline_answer_length": 336
+  },
+  {
+    "paper_id": "attention_is_all_you_need",
+    "question": "Describe the multi-head attention mechanism.",
+    "baseline_precision": 0.0,
+    "baseline_passages_searched": 12,
+    "baseline_passages_returned": 3,
+    "baseline_answer_length": 336
+  },
+  {
+    "paper_id": "bert",
+    "question": "What is the main difference between BERT and previous pre-trained language models?",
+    "baseline_precision": 0.0,
+    "baseline_passages_searched": 21,
+    "baseline_passages_returned": 3,
+    "baseline_answer_length": 336
+  },
+  {
+    "paper_id": "bert",
+    "question": "What are the two pre-training tasks used in BERT?",
+    "baseline_precision": 0.0,
+    "baseline_passages_searched": 21,
+    "baseline_passages_returned": 3,
+    "baseline_answer_length": 336
+  },
+  {
+    "paper_id": "bert",
+    "question": "Which tasks did BERT achieve state-of-the-art results on?",
+    "baseline_precision": 0.0,
+    "baseline_passages_searched": 21,
+    "baseline_passages_returned": 3,
+    "baseline_answer_length": 336
+  },
+  {
+    "paper_id": "bert",
+    "question": "How is fine-tuning performed in BERT?",
+    "baseline_precision": 0.0,
+    "baseline_passages_searched": 21,
+    "baseline_passages_returned": 3,
+    "baseline_answer_length": 336
+  },
+  {
+    "paper_id": "gpt2",
+    "question": "What dataset was used to train GPT-2?",
+    "baseline_precision": 0.0,
+    "baseline_passages_searched": 10,
+    "baseline_passages_returned": 3,
+    "baseline_answer_length": 336
+  },
+  {
+    "paper_id": "gpt2",
+    "question": "How large was the GPT-2 model that achieved the best results?",
+    "baseline_precision": 0.0,
+    "baseline_passages_searched": 10,
+    "baseline_passages_returned": 3,
+    "baseline_answer_length": 336
+  },
+  {
+    "paper_id": "gpt2",
+    "question": "What zero-shot tasks did GPT-2 demonstrate capability on?",
+    "baseline_precision": 0.0,
+    "baseline_passages_searched": 10,
+    "baseline_passages_returned": 3,
+    "baseline_answer_length": 336
+  },
+  {
+    "paper_id": "gpt2",
+    "question": "How does GPT-2 perform machine translation without being trained on that task?",
+    "baseline_precision": 0.0,
+    "baseline_passages_searched": 10,
+    "baseline_passages_returned": 3,
+    "baseline_answer_length": 336
+  },
+  {
+    "paper_id": "resnet",
+    "question": "What problem does deep residual learning address?",
+    "baseline_precision": 0.0,
+    "baseline_passages_searched": 20,
+    "baseline_passages_returned": 3,
+    "baseline_answer_length": 336
+  },
+  {
+    "paper_id": "resnet",
+    "question": "How do skip connections help in training very deep networks?",
+    "baseline_precision": 0.0,
+    "baseline_passages_searched": 20,
+    "baseline_passages_returned": 3,
+    "baseline_answer_length": 336
+  },
+  {
+    "paper_id": "resnet",
+    "question": "What datasets were used to benchmark ResNet?",
+    "baseline_precision": 0.0,
+    "baseline_passages_searched": 20,
+    "baseline_passages_returned": 3,
+    "baseline_answer_length": 336
+  },
+  {
+    "paper_id": "vgg",
+    "question": "What was the main contribution of the VGG network?",
+    "baseline_precision": 0.0,
+    "baseline_passages_searched": 13,
+    "baseline_passages_returned": 3,
+    "baseline_answer_length": 336
+  },
+  {
+    "paper_id": "vgg",
+    "question": "How does using multiple small convolutional filters compare to fewer large filters?",
+    "baseline_precision": 0.0,
+    "baseline_passages_searched": 13,
+    "baseline_passages_returned": 3,
+    "baseline_answer_length": 336
+  },
+  {
+    "paper_id": "vgg",
+    "question": "What datasets were used to train and evaluate VGG networks?",
+    "baseline_precision": 0.0,
+    "baseline_passages_searched": 13,
+    "baseline_passages_returned": 3,
+    "baseline_answer_length": 336
+  }
+]
