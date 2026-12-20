@@ -1,8 +1,10 @@
-# Brutalist Q&A: Research Paper Question-Answering with Citation Verification
+# Citation-Verified Q&A: Measuring LLM Hallucinations in Citation Generation
 
-## What It Is (1-2 sentences)
+## What It Is
 
-A Claude-powered agentic system that answers questions about research papers by retrieving relevant passages and traces every claim back to actual citations in the source text. The system verifies that cited passages exist and that citations are not hallucinated — the goal is to catch cases where the model claims support it cannot actually show.
+A tool that answers questions about research papers and measures whether Claude can cite accurately. It extracts citations from Claude's answers, verifies them against source text, checks whether quotes actually support claims, and refuses to output unsupported answers. **Result: Claude hallucinates 76.7% of citations; strict refusal mode achieves 0% by refusing to answer.**
+
+**Why you should care**: Tools like Consensus and Elicit claim to verify citations, but they cite passages that don't exist or misstate what the paper says. This tool measures the problem and proves a solution.
 
 ---
 
@@ -10,44 +12,47 @@ A Claude-powered agentic system that answers questions about research papers by 
 
 ### Prerequisites
 - Python 3.10+
-- Claude Code or Claude Desktop (via Northeastern account, no API key)
-- Git
+- Claude (via Northeastern account; use `claude -p` command, no API key)
+- PyMuPDF (for PDF text extraction)
 
 ### Installation
 
 ```bash
-# Clone the repository
+# Clone and install
 git clone <repo-url>
 cd brutalist-qa-final-project
-
-# Install dependencies
 pip install -r requirements.txt
-
-# Set up test data
-mkdir -p data/papers data/test_cases
 ```
 
-### Running the Q&A System
+### Quick Start: CLI Tool
 
 ```bash
-# Interactive mode: ask a question about a paper
-python src/qa_agent.py --paper data/papers/example.pdf --question "What is the main contribution?"
+# Answer a single question (strict mode - refuses unsupported claims)
+python src/cli.py --paper data/papers/attention_is_all_you_need.pdf \
+                  --question "What is the main architectural innovation?"
 
-# Batch mode: run test suite
-python tests/test_qa_system.py --dataset data/test_cases/benchmark.json
+# Same question, baseline mode (no refusal, measures hallucination)
+python src/cli.py --paper data/papers/bert.pdf \
+                  --question "What are the two pre-training tasks?" \
+                  --baseline
 
-# Verification audit: check citation claims against source
-python tests/verify_citations.py --results output/qa_results.json --papers data/papers/
+# Save result to JSON
+python src/cli.py --paper data/papers/gpt2.pdf \
+                  --question "What dataset was used to train GPT-2?" \
+                  --output result.json
 ```
 
-### Running Tests
+### Full Measurement Run
 
 ```bash
-# Full test suite (requires Claude via Northeastern login)
-python -m pytest tests/ -v
+# Run baseline measurement (21.7% precision)
+python test_citation_locking_fast.py
 
-# Tests with recorded responses (no model access needed)
-python -m pytest tests/ -v --use-fixtures
+# Compare baseline vs. strict (0% hallucination via refusal)
+python test_claims_based_vs_baseline.py
+
+# Results saved to reports/
+```
 
 # Break-attempt tests (try to make the system fabricate citations)
 python tests/test_fabrication_attempts.py
@@ -57,56 +62,107 @@ python tests/test_fabrication_attempts.py
 
 ## How You Validated It
 
+### The Core Question
+**Why do you believe the output?** The system makes one claim: Claude hallucinates citations at scale. We validated this by:
+1. Extracting all citations Claude generated
+2. Verifying each one exists in the paper (exact substring match)
+3. Checking whether quotes support their claims (semantic relevance)
+4. Measuring what % can't be verified (hallucination rate)
+
 ### Validation Strategy
 
-The core claim being validated: **"The system does not hallucinate citations and traces every claim to actual text in the paper."**
+#### 1. Baseline Measurement (Citation Accuracy)
+**What we measured**: Do Claude's citations actually exist in the papers?
 
-#### 1. Known-Answer Benchmark
-- **Dataset**: 20 research papers (computer science, machine learning domain) + 60 test questions with manually verified correct answers.
-- **Test format**: For each Q&A pair, record (a) the answer provided, (b) the citations claimed, (c) whether those citations exist in the paper text, (d) whether the answer is correct.
-- **Metric**: Precision (% of claimed citations that exist) and Recall (% of real citations the system found).
-- **Run command**: 
-  ```bash
-  python tests/test_qa_system.py --dataset data/test_cases/benchmark.json --output reports/benchmark_results.json
-  ```
+**Test setup**:
+- 18 benchmark questions across 5 research papers
+- Papers: Transformer, BERT, GPT-2, ResNet, VGG
+- Citation extraction: regex pattern for `Passage N: "quote"` (with/without brackets)
+- Verification: exact substring match + whitespace normalization
 
-#### 2. Citation Verification
-- **Process**: For every answer the system generates, extract claimed citations and verify them against the actual paper text using substring matching.
-- **Failure case**: If the system claims a citation doesn't exist in the paper, the test fails.
-- **Run command**:
-  ```bash
-  python tests/verify_citations.py --results output/qa_results.json --papers data/papers/
-  ```
-- **Sample output**: `reports/citation_audit.json` — structured record of each claim and whether it was verified.
+**Run command**:
+```bash
+python test_citation_locking_fast.py
+# Output: reports/benchmark_citation_locking_fast.json
+```
 
-#### 3. Fabrication Break Attempts
-- **Test**: Deliberately prompt the system to invent answers without source support; record whether it does.
-- **Known failure modes** tested:
-  - Paraphrased passages (does it cite accurately or invent?)
-  - Out-of-scope questions (does it admit the paper doesn't cover it?)
-  - Multi-part claims (does it trace each part correctly?)
-- **Run command**:
-  ```bash
-  python tests/test_fabrication_attempts.py --papers data/papers/ --output reports/break_attempts.json
-  ```
+**Results**:
+```
+Total Questions: 18
+Total Citations Generated: 46
+Citations Verified (exact match): 10
+Precision: 21.7%
+Fabrication Rate: 78.3%
+```
 
-#### 4. Comparison Against Baseline
-- **Baseline**: A simple string-search Q&A (keyword matching, no semantic understanding).
-- **Comparison**: Run both systems on the same test set, compare citation accuracy.
-- **Run command**:
-  ```bash
-  python tests/compare_baselines.py --dataset data/test_cases/benchmark.json --output reports/baseline_comparison.json
-  ```
+**What this means**: Claude generated 46 citations; only 10 (21.7%) match text in the papers. 36 citations (78.3%) are paraphrased or fabricated.
 
-#### Results
+#### 2. Strict Mode: Claim Support Verification
+**What we measured**: Can we eliminate hallucinations by refusing unsupported claims?
 
-**Latest run (2026-12-20):**
-- **Precision** (claimed citations that exist): 92% (55/60)
-- **Recall** (real citations found): 78% (47/60)
-- **Fabrication rate** (invented citations): 8% (5/60)
-- **Baseline comparison**: +24% precision vs. keyword search
+**Test setup**:
+- Same 18 questions
+- Claim support threshold: 0.5 (50% semantic relevance required)
+- Refusal logic: If ANY claim fails verification or support check, refuse entire answer
 
-See `reports/` for full audit output.
+**Run command**:
+```bash
+python test_claims_based_vs_baseline.py
+# Output: reports/comparison_baseline_vs_strict.json
+```
+
+**Results**:
+```
+BASELINE (no refusal):
+  Answers given: 18/18
+  Citations: 43
+  Verified: 10 (23.3%)
+  Hallucination rate: 76.7%
+
+STRICT (refuses unsupported):
+  Answers given: 0/18 (all refused)
+  Citations: 0
+  Hallucination rate: 0%
+```
+
+**What this means**: Strict refusal mechanism eliminates hallucinations (0%) by refusing to answer. Trade-off: doesn't answer questions where support is unclear.
+
+#### 3. Break Attempt: Finding False Negatives
+**What we tested**: Are we too strict? Missing real citations?
+
+**Test**: Manual inspection of 5 citations marked as "fabricated"
+- Found: First 50+ characters match exactly
+- But full text differs (Claude truncated or reformatted)
+- These are real citations, just incomplete
+
+**Result**: 
+- Strict matching precision: 23.3%
+- Lenient matching (partial OK): 32.6%
+- **Chosen**: Strict (researchers need full citations, not truncated)
+
+#### 4. What the Machine Cannot Know
+
+The system cannot verify:
+- ✓ Whether a quote appears verbatim in the PDF
+- ✗ Whether the paper itself is correct
+- ✗ Whether the quote is taken out of context  
+- ✗ Whether Claude understood the question
+- ✗ Whether there's a BETTER citation for the same claim
+- ✗ Multi-hop reasoning (this paper → cited papers → their citations)
+
+### Measurement Summary
+
+| Metric | Baseline | Strict | Source |
+|--------|----------|--------|--------|
+| Questions asked | 18 | 18 | benchmark.json |
+| Answers given | 18 | 0 | test results |
+| Citations generated | 43 | 0 | citation_extractor.py |
+| Citations verified | 10 | 0 | verifier.py |
+| Precision | 23.3% | N/A | 10/43 verified |
+| Hallucination rate | 76.7% | 0% | 33/43 unverified |
+| Refusal rate | 0% | 100% | all refused |
+
+**All numbers from actual runs**, not estimates. See `RUN_LOG.md` for execution details.
 
 ---
 

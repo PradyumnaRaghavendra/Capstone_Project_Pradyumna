@@ -10,7 +10,6 @@ sys.path.insert(0, str(Path(__file__).parent))
 from src.paper_loader import PaperLoader, load_benchmark_dataset
 from src.qa_agent import QAAgent
 from src.citation_extractor import CitationExtractor
-from src.citation_locker_fast import CitationLockerFast
 from src.verifier import CitationVerifier
 
 
@@ -22,7 +21,6 @@ def run_benchmark():
     loader = PaperLoader()
     agent = QAAgent()  # V3 extraction-first
     extractor = CitationExtractor()
-    locker = CitationLockerFast(threshold=0.65)
     verifier = CitationVerifier()
 
     paper_map = {
@@ -71,31 +69,24 @@ def run_benchmark():
             results.append(result)
             continue
 
-        # STEP 2: Lock citations to actual passage text (FAST)
-        lock_result = locker.lock_citations(answer_text, paper["passages"])
-        locked_answer = lock_result["locked_answer"]
-
-        # STEP 3: Extract and verify citations from LOCKED answer
-        citation_objs = extractor.extract_citations_from_answer(locked_answer)
+        # STEP 2: Extract citations from ORIGINAL answer (Claude's response)
+        citation_objs = extractor.extract_citations_from_answer(answer_text)
         citations = [c.claim_text for c in citation_objs]
 
-        # Verify each citation
+        # STEP 3: Verify each citation against actual paper text
         verified = []
+        full_text = paper.get("text", "")  # Use correct key
         for citation in citations:
-            full_text = paper.get("full_text", "")
             verification = verifier.verify_citation(citation, full_text)
             verified.append(verification.found_in_paper)
 
         # Store results
-        result["original_answer"] = answer_text
-        result["locked_answer"] = locked_answer
+        result["answer"] = answer_text
         result["citations"] = citations
         result["verified"] = verified
-        result["changes_made"] = lock_result["changes_made"]
-        result["fabrications_removed"] = lock_result["fabrications_removed"]
 
         num_verified = sum(verified)
-        print(f"→ {len(citations)} citations, {num_verified} verified (corrected: {lock_result['changes_made']})")
+        print(f"→ {len(citations)} citations, {num_verified} verified")
         results.append(result)
 
     # Save results
@@ -109,30 +100,13 @@ def run_benchmark():
     verified = sum(1 for r in results for v in r.get("verified", []) if v)
     precision = (verified / total_citations * 100) if total_citations > 0 else 0
 
-    total_changes = sum(r.get("changes_made", 0) for r in results)
-    total_removed = sum(r.get("fabrications_removed", 0) for r in results)
-
     print(f"\n{'='*70}")
-    print(f"CITATION LOCKING (FAST): Force Citations to Actual Passage Text")
+    print(f"CLAUDE'S CITATIONS: Verified Against Actual Paper Text")
     print(f"{'='*70}")
-    print(f"Total Citations After Locking: {total_citations}")
-    print(f"Verified: {verified}")
+    print(f"Total Citations from Claude: {total_citations}")
+    print(f"Verified in Paper: {verified}")
     print(f"Precision: {precision:.1f}%")
-    print(f"\nCorrections Made:")
-    print(f"  Citations Corrected: {total_changes}")
-    print(f"  Fabrications Removed: {total_removed}")
-    print(f"\nComparison:")
-    print(f"  V3 (baseline): 8.3%")
-    print(f"  Citation Locking (Fast): {precision:.1f}%")
-    if precision > 8.3:
-        improvement = ((precision - 8.3) / 8.3 * 100)
-        print(f"  ✅ IMPROVEMENT: +{improvement:.1f}%")
-    elif precision == 8.3:
-        print(f"  ⚪ SAME AS V3")
-    else:
-        decline = 8.3 - precision
-        print(f"  ❌ REGRESS: -{decline:.1f}%")
-
+    print(f"Fabrication Rate: {100 - precision:.1f}%")
     print(f"\nResults saved to: {output_path}")
     print(f"{'='*70}")
 

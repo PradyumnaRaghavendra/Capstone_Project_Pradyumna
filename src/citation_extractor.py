@@ -20,10 +20,13 @@ class CitationExtractor:
         """
         Parse answer text and extract citations.
 
-        Expects format like: "[Passage 2: '...text...']"
+        Matches both formats:
+        - "[Passage 2: '...text...']" (with brackets)
+        - "Passage 2: '...text...'" (without brackets)
         """
         citations = []
-        pattern = r'\[Passage (\d+): ["\']([^"\']+)["\']\]'
+        # Optional brackets: \[? ... \]?
+        pattern = r'\[?Passage (\d+): ["\']([^"\']+)["\']\]?'
 
         for match in re.finditer(pattern, answer_text):
             passage_num = match.group(1)

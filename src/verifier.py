@@ -20,9 +20,14 @@ class CitationVerifier:
         self.case_sensitive = case_sensitive
         self.min_match_length = min_match_length
 
+    @staticmethod
+    def _normalize_whitespace(text: str) -> str:
+        """Normalize whitespace: collapse newlines and multiple spaces into single spaces."""
+        return " ".join(text.split())
+
     def verify_citation(self, claim_text: str, paper_text: str) -> VerificationResult:
         """
-        Check if claim text appears in paper (substring match).
+        Check if claim text appears in paper (substring match with whitespace normalization).
 
         Args:
             claim_text: The text claimed to be from the paper
@@ -40,6 +45,7 @@ class CitationVerifier:
                 confidence=0.5,  # Uncertain due to short text
             )
 
+        # Try exact match first (strict)
         search_text = claim_text if self.case_sensitive else claim_text.lower()
         paper_search = paper_text if self.case_sensitive else paper_text.lower()
 
@@ -56,6 +62,25 @@ class CitationVerifier:
                 found_in_paper=True,
                 matching_text=matching_context,
                 confidence=1.0,
+            )
+
+        # Try with normalized whitespace (handles PDF newlines, etc.)
+        norm_claim = self._normalize_whitespace(search_text)
+        norm_paper = self._normalize_whitespace(paper_search)
+
+        if norm_claim in norm_paper:
+            idx = norm_paper.find(norm_claim)
+            context_start = max(0, idx - 50)
+            context_end = min(len(norm_paper), idx + len(norm_claim) + 50)
+            matching_context = norm_paper[context_start:context_end].strip()
+
+            return VerificationResult(
+                claim_text=claim_text,
+                passage_id="unknown",
+                supporting_text=claim_text,
+                found_in_paper=True,
+                matching_text=matching_context,
+                confidence=0.95,  # Slightly lower due to whitespace normalization
             )
 
         return VerificationResult(

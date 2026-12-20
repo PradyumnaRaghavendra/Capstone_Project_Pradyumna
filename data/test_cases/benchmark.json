@@ -1,126 +1,126 @@
 [
   {
     "paper_id": "attention_is_all_you_need",
-    "question": "What is the main architectural innovation proposed in this paper?",
+    "question": "What is the main architectural innovation proposed in this paper? Answer by citing the exact passages that support your response.",
     "expected_keywords": ["Transformer", "attention", "mechanism"],
     "question_type": "factual",
     "difficulty": "easy"
   },
   {
     "paper_id": "attention_is_all_you_need",
-    "question": "How does the Transformer differ from previous sequence transduction models?",
+    "question": "How does the Transformer differ from previous sequence transduction models? Cite the exact passages that explain this difference.",
     "expected_keywords": ["recurrent", "convolutional", "attention"],
     "question_type": "comparison",
     "difficulty": "medium"
   },
   {
     "paper_id": "attention_is_all_you_need",
-    "question": "What datasets were used to evaluate the Transformer?",
+    "question": "What datasets were used to evaluate the Transformer? Cite the specific passages mentioning these datasets.",
     "expected_keywords": ["WMT", "2014", "translation"],
     "question_type": "factual",
     "difficulty": "easy"
   },
   {
     "paper_id": "attention_is_all_you_need",
-    "question": "Describe the multi-head attention mechanism.",
+    "question": "Describe the multi-head attention mechanism. Support your description with exact citations from the paper.",
     "expected_keywords": ["heads", "parallel", "attention"],
     "question_type": "analysis",
     "difficulty": "hard"
   },
   {
     "paper_id": "bert",
-    "question": "What is the main difference between BERT and previous pre-trained language models?",
+    "question": "What is the main difference between BERT and previous pre-trained language models? Cite the passages that explain this.",
     "expected_keywords": ["bidirectional", "unidirectional", "left-to-right"],
     "question_type": "factual",
     "difficulty": "medium"
   },
   {
     "paper_id": "bert",
-    "question": "What are the two pre-training tasks used in BERT?",
+    "question": "What are the two pre-training tasks used in BERT? Cite the exact passages describing each task.",
     "expected_keywords": ["Masked", "LM", "Next", "Sentence"],
     "question_type": "factual",
     "difficulty": "medium"
   },
   {
     "paper_id": "bert",
-    "question": "Which tasks did BERT achieve state-of-the-art results on?",
+    "question": "Which tasks did BERT achieve state-of-the-art results on? Cite the specific passages listing these tasks.",
     "expected_keywords": ["GLUE", "SQuAD", "downstream"],
     "question_type": "factual",
     "difficulty": "easy"
   },
   {
     "paper_id": "bert",
-    "question": "How is fine-tuning performed in BERT?",
+    "question": "How is fine-tuning performed in BERT? Answer by citing the exact passages that describe the fine-tuning process.",
     "expected_keywords": ["task-specific", "parameters", "end-to-end"],
     "question_type": "analysis",
     "difficulty": "medium"
   },
   {
     "paper_id": "gpt2",
-    "question": "What dataset was used to train GPT-2?",
+    "question": "What dataset was used to train GPT-2? Cite the passages that mention the training dataset.",
     "expected_keywords": ["WebText", "Reddit", "Internet"],
     "question_type": "factual",
     "difficulty": "easy"
   },
   {
     "paper_id": "gpt2",
-    "question": "How large was the GPT-2 model that achieved the best results?",
+    "question": "How large was the GPT-2 model that achieved the best results? Cite the passages specifying the model size.",
     "expected_keywords": ["1.5B", "billion", "parameters"],
     "question_type": "factual",
     "difficulty": "easy"
   },
   {
     "paper_id": "gpt2",
-    "question": "What zero-shot tasks did GPT-2 demonstrate capability on?",
+    "question": "What zero-shot tasks did GPT-2 demonstrate capability on? Cite the exact passages listing these tasks.",
     "expected_keywords": ["translation", "question", "answering", "summarization"],
     "question_type": "factual",
     "difficulty": "medium"
   },
   {
     "paper_id": "gpt2",
-    "question": "How does GPT-2 perform machine translation without being trained on that task?",
+    "question": "How does GPT-2 perform machine translation without being trained on that task? Cite the passages explaining this capability.",
     "expected_keywords": ["zero-shot", "unsupervised", "conditioning"],
     "question_type": "analysis",
     "difficulty": "hard"
   },
   {
     "paper_id": "resnet",
-    "question": "What problem does deep residual learning address?",
+    "question": "What problem does deep residual learning address? Cite the passages that explain the problem being solved.",
     "expected_keywords": ["degradation", "skip connection", "residual"],
     "question_type": "factual",
     "difficulty": "medium"
   },
   {
     "paper_id": "resnet",
-    "question": "How do skip connections help in training very deep networks?",
+    "question": "How do skip connections help in training very deep networks? Cite the exact passages explaining their function.",
     "expected_keywords": ["bypass", "gradient", "identity"],
     "question_type": "analysis",
     "difficulty": "hard"
   },
   {
     "paper_id": "resnet",
-    "question": "What datasets were used to benchmark ResNet?",
+    "question": "What datasets were used to benchmark ResNet? Cite the specific passages mentioning these datasets.",
     "expected_keywords": ["ImageNet", "CIFAR", "evaluation"],
     "question_type": "factual",
     "difficulty": "easy"
   },
   {
     "paper_id": "vgg",
-    "question": "What was the main contribution of the VGG network?",
+    "question": "What was the main contribution of the VGG network? Cite the passages that explain its contribution.",
     "expected_keywords": ["deep", "convolutional", "small filters"],
     "question_type": "factual",
     "difficulty": "easy"
   },
   {
     "paper_id": "vgg",
-    "question": "How does using multiple small convolutional filters compare to fewer large filters?",
+    "question": "How does using multiple small convolutional filters compare to fewer large filters? Cite the passages supporting this comparison.",
     "expected_keywords": ["receptive field", "parameters", "nonlinearity"],
     "question_type": "analysis",
     "difficulty": "medium"
   },
   {
     "paper_id": "vgg",
-    "question": "What datasets were used to train and evaluate VGG networks?",
+    "question": "What datasets were used to train and evaluate VGG networks? Cite the exact passages mentioning these datasets.",
     "expected_keywords": ["ImageNet", "ILSVRC"],
     "question_type": "factual",
     "difficulty": "easy"
