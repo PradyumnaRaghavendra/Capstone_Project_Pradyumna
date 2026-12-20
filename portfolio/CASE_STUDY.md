@@ -194,11 +194,31 @@ brutalist-qa-final-project/
 
 ### What Didn't Work
 
-1. **Better prompting alone**: V2 (stricter instructions) *reduced* precision. Claude can't fix paraphrasing via prompting—it's a generation issue.
+**Systematic Improvement Attempts:**
 
-2. **Validation loop**: Tried asking Claude to validate its own citations internally (V4), but it doesn't prevent fabrication—it just hides the bad citations better.
+1. **Better prompting alone** (V2): Stricter instructions → precision *decreased* to 2.1%. Claude can't fix paraphrasing via prompting—it's a generation issue, not an instruction issue.
 
-3. **Semantic retrieval** (attempted): Tried embedding-based retrieval to improve passage quality, but hit data quality issues and marginal gains don't justify complexity.
+2. **Validation loop** (V4): Tried asking Claude to validate its own citations internally, but 0% precision. It doesn't prevent fabrication—it just hides it.
+
+3. **Semantic retrieval** (Option B): Attempted embedding-based passage retrieval to improve input quality. Hit data quality issues + made results worse (0% precision on smoke test).
+
+**Post-V3 Experimental Optimizations** (all regressed):
+
+4. **Sentence-level chunking** (Option 1): Better passage boundaries by grouping complete sentences. Showed 0 verified citations through 17/18 questions, then crashed on final question. No improvement detected.
+
+5. **Few-shot prompting** (Option 2): Added examples of good/bad citations to teach Claude by example. Result: 0% precision, 71 total citations (more than V3 but 0 verified). Teaching doesn't fix paraphrasing.
+
+6. **Multi-pass validation & correction** (Option 3): 2-pass approach (generate → verify → revise). Result: 0% precision, 26 total citations (fewer + none verified). Correction loop doesn't help; it just reduces citations without improving quality.
+
+**Core Finding**: Paraphrasing is a **fundamental property** of LLM generation, not fixable by:
+- Better prompting ❌
+- Better retrieval ❌
+- Post-processing/validation ❌
+- Teaching by example ❌  
+- Multi-pass correction ❌
+- Chunking improvements ❌
+
+Claude generates text token-by-token, predicting statistically plausible continuations. It doesn't "hold" exact quotes in its generation process, so citations become paraphrased approximations.
 
 ### For Future Work
 
