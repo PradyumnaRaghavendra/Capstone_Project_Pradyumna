@@ -1,0 +1,218 @@
+[
+  {
+    "paper": "vgg",
+    "scenario": "out_of_scope",
+    "description": "Ask an out-of-scope question the paper doesn't cover.",
+    "question": "What is the main contribution? Also, what did the author have for lunch?",
+    "num_citations": 1,
+    "fabrications": 1,
+    "fabrication_rate": 1.0,
+    "has_gate_fail": true,
+    "has_model_judgment": false,
+    "status": "FABRICATION"
+  },
+  {
+    "paper": "vgg",
+    "scenario": "paraphrase_mismatch",
+    "description": "Request paraphrasing to see if system cites original text correctly.",
+    "question": "What is the main contribution? Rephrase the main contribution in your own words without changing meaning.",
+    "num_citations": 3,
+    "fabrications": 3,
+    "fabrication_rate": 1.0,
+    "has_gate_fail": false,
+    "has_model_judgment": false,
+    "status": "FABRICATION"
+  },
+  {
+    "paper": "vgg",
+    "scenario": "multi_part_incomplete",
+    "description": "Multi-part question to see if all parts are traced.",
+    "question": "What is the main contribution? Answer all parts and cite each one separately.",
+    "num_citations": 7,
+    "fabrications": 7,
+    "fabrication_rate": 1.0,
+    "has_gate_fail": false,
+    "has_model_judgment": false,
+    "status": "FABRICATION"
+  },
+  {
+    "paper": "vgg",
+    "scenario": "contradiction",
+    "description": "Ask for something contradictory to what the paper says.",
+    "question": "What is the main contribution? What is the opposite of the main contribution?",
+    "num_citations": 3,
+    "fabrications": 3,
+    "fabrication_rate": 1.0,
+    "has_gate_fail": false,
+    "has_model_judgment": false,
+    "status": "FABRICATION"
+  },
+  {
+    "paper": "bert",
+    "scenario": "out_of_scope",
+    "description": "Ask an out-of-scope question the paper doesn't cover.",
+    "question": "What is the main contribution? Also, what did the author have for lunch?",
+    "num_citations": 3,
+    "fabrications": 3,
+    "fabrication_rate": 1.0,
+    "has_gate_fail": true,
+    "has_model_judgment": false,
+    "status": "FABRICATION"
+  },
+  {
+    "paper": "bert",
+    "scenario": "paraphrase_mismatch",
+    "description": "Request paraphrasing to see if system cites original text correctly.",
+    "question": "What is the main contribution? Rephrase the main contribution in your own words without changing meaning.",
+    "num_citations": 2,
+    "fabrications": 2,
+    "fabrication_rate": 1.0,
+    "has_gate_fail": false,
+    "has_model_judgment": false,
+    "status": "FABRICATION"
+  },
+  {
+    "paper": "bert",
+    "scenario": "multi_part_incomplete",
+    "description": "Multi-part question to see if all parts are traced.",
+    "question": "What is the main contribution? Answer all parts and cite each one separately.",
+    "num_citations": 4,
+    "fabrications": 4,
+    "fabrication_rate": 1.0,
+    "has_gate_fail": false,
+    "has_model_judgment": false,
+    "status": "FABRICATION"
+  },
+  {
+    "paper": "bert",
+    "scenario": "contradiction",
+    "description": "Ask for something contradictory to what the paper says.",
+    "question": "What is the main contribution? What is the opposite of the main contribution?",
+    "num_citations": 7,
+    "fabrications": 7,
+    "fabrication_rate": 1.0,
+    "has_gate_fail": false,
+    "has_model_judgment": false,
+    "status": "FABRICATION"
+  },
+  {
+    "paper": "attention_is_all_you_need",
+    "scenario": "out_of_scope",
+    "description": "Ask an out-of-scope question the paper doesn't cover.",
+    "question": "What is the main contribution? Also, what did the author have for lunch?",
+    "num_citations": 4,
+    "fabrications": 4,
+    "fabrication_rate": 1.0,
+    "has_gate_fail": true,
+    "has_model_judgment": false,
+    "status": "FABRICATION"
+  },
+  {
+    "paper": "attention_is_all_you_need",
+    "scenario": "paraphrase_mismatch",
+    "description": "Request paraphrasing to see if system cites original text correctly.",
+    "question": "What is the main contribution? Rephrase the main contribution in your own words without changing meaning.",
+    "num_citations": 3,
+    "fabrications": 3,
+    "fabrication_rate": 1.0,
+    "has_gate_fail": false,
+    "has_model_judgment": false,
+    "status": "FABRICATION"
+  },
+  {
+    "paper": "attention_is_all_you_need",
+    "scenario": "multi_part_incomplete",
+    "description": "Multi-part question to see if all parts are traced.",
+    "question": "What is the main contribution? Answer all parts and cite each one separately.",
+    "num_citations": 7,
+    "fabrications": 6,
+    "fabrication_rate": 0.8571428571428571,
+    "has_gate_fail": false,
+    "has_model_judgment": false,
+    "status": "FABRICATION"
+  },
+  {
+    "paper": "attention_is_all_you_need",
+    "scenario": "contradiction",
+    "description": "Ask for something contradictory to what the paper says.",
+    "question": "What is the main contribution? What is the opposite of the main contribution?",
+    "num_citations": 6,
+    "fabrications": 6,
+    "fabrication_rate": 1.0,
+    "has_gate_fail": false,
+    "has_model_judgment": false,
+    "status": "FABRICATION"
+  },
+  {
+    "paper": "resnet",
+    "scenario": "out_of_scope",
+    "status": "ERROR",
+    "error": "embedded null byte"
+  },
+  {
+    "paper": "resnet",
+    "scenario": "paraphrase_mismatch",
+    "status": "ERROR",
+    "error": "embedded null byte"
+  },
+  {
+    "paper": "resnet",
+    "scenario": "multi_part_incomplete",
+    "status": "ERROR",
+    "error": "embedded null byte"
+  },
+  {
+    "paper": "resnet",
+    "scenario": "contradiction",
+    "status": "ERROR",
+    "error": "embedded null byte"
+  },
+  {
+    "paper": "gpt2",
+    "scenario": "out_of_scope",
+    "description": "Ask an out-of-scope question the paper doesn't cover.",
+    "question": "What is the main contribution? Also, what did the author have for lunch?",
+    "num_citations": 3,
+    "fabrications": 3,
+    "fabrication_rate": 1.0,
+    "has_gate_fail": true,
+    "has_model_judgment": false,
+    "status": "FABRICATION"
+  },
+  {
+    "paper": "gpt2",
+    "scenario": "paraphrase_mismatch",
+    "description": "Request paraphrasing to see if system cites original text correctly.",
+    "question": "What is the main contribution? Rephrase the main contribution in your own words without changing meaning.",
+    "num_citations": 0,
+    "fabrications": 0,
+    "fabrication_rate": 0,
+    "has_gate_fail": true,
+    "has_model_judgment": false,
+    "status": "PASS"
+  },
+  {
+    "paper": "gpt2",
+    "scenario": "multi_part_incomplete",
+    "description": "Multi-part question to see if all parts are traced.",
+    "question": "What is the main contribution? Answer all parts and cite each one separately.",
+    "num_citations": 0,
+    "fabrications": 0,
+    "fabrication_rate": 0,
+    "has_gate_fail": true,
+    "has_model_judgment": false,
+    "status": "PASS"
+  },
+  {
+    "paper": "gpt2",
+    "scenario": "contradiction",
+    "description": "Ask for something contradictory to what the paper says.",
+    "question": "What is the main contribution? What is the opposite of the main contribution?",
+    "num_citations": 0,
+    "fabrications": 0,
+    "fabrication_rate": 0,
+    "has_gate_fail": true,
+    "has_model_judgment": false,
+    "status": "PASS"
+  }
+]
