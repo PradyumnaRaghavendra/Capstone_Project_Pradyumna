@@ -86,6 +86,25 @@
 - **Pivot**: Switched to simple substring matching verification (exact → normalized → partial) → worked! 93.2% precision
 - Key insight: Don't use AI to verify AI; use code-based substring matching instead
 
+**Attempts**:
+- Citation Locking (constrain at generation time) — FAILED
+- Multipass (iterative refinement) — FAILED
+- Few-shot learning (teach with examples) — FAILED
+- Semantic retrieval (AI-based matching) — FAILED
+- **Final**: 3-tier substring matching (exact → normalized → partial) — WORKED (93.2% precision)
+
+**Friction and response**:
+- **Friction**: All AI-based verification approaches still produced hallucinations; using AI to verify AI doesn't work
+- **Response**: Pivoted to code-based substring matching—simple, objective, verifiable by inspection
+
+**Human and AI contributions**:
+- **Claude**: Built verifier_improved.py, qa_agent_strict.py, page_extractor.py, result_formatter.py with 3-tier matching strategy
+- **You**: Tested each approach, identified failures, decided when to pivot, validated final solution on real papers
+
+**Learning and uncertainty**:
+- **Learned**: Code-based verification outperforms ML-based approaches; simplicity is more robust than complexity; can't use AI to verify AI claims
+- **Uncertain**: Edge cases like citations that are semantically correct but textually paraphrased (accepted as documented limitation in citation_qa.card.md)
+
 **Traceable process**:
 - **Files created**: src/qa_agent.py (baseline), src/qa_agent_strict.py (with refusal), src/verifier_improved.py (3-tier matching), src/page_extractor.py (page numbers)
 - **Commits**: 4142f77 (Citation Locking), 5767e75 (citation chains added), 0a48bbe (final verified boundary)
@@ -150,6 +169,23 @@
 - Ran questions through system in both baseline and strict modes
 - Documented results with actual verification metrics
 
+**Attempts**:
+- Downloaded papers from multiple arXiv categories (NLP, vision, medical imaging)
+- Created questions of varying difficulty: factual (easy), cross-reference (medium), synthesis (hard)
+- Tested on 3 papers with 10 questions each = 30 total test cases
+
+**Friction and response**:
+- **Friction**: Some PDFs had parsing issues (corrupted text layers); question formats initially inconsistent
+- **Response**: Used PyMuPDF for robust extraction; standardized all questions to match system input format
+
+**Human and AI contributions**:
+- **You**: Selected and downloaded papers, designed test questions, executed test runs, analyzed results
+- **Claude**: Built test harness, helped design question variety, verified result metrics
+
+**Learning and uncertainty**:
+- **Learned**: 93.2% precision achievable across diverse papers; strict mode refusal mechanism works as designed; real-world papers have quality variance
+- **Uncertain**: Whether edge cases (corrupted PDFs, unusual formats) are fully covered; how system scales to larger paper collections
+
 **Traceable process**:
 - **Files**: data/papers/ contains 8 PDF files; test questions in test_*.py files
 - **Commits**: Data added incrementally; test results in SYSTEM_TEST_RESULTS.md
@@ -176,6 +212,23 @@
 - Learned: Don't use AI to verify AI — code-based verification is objective and reproducible
 - Baseline precision: lower than strict mode due to unsupported claims being output
 - Strict mode precision: 93.2% because it refuses unsupported answers
+
+**Attempts**:
+- Keyword-search baseline (extract keywords, search paper, return top sentences)
+- Compared against Claude-based Q&A with and without verification
+- Ran on same test set (30 questions across 3 papers)
+
+**Friction and response**:
+- **Friction**: Baseline initially showed that semantic approaches seemed promising, but validation revealed high hallucination rate when citations not verified
+- **Response**: Implemented strict mode refusal for unsupported claims; reran comparison
+
+**Human and AI contributions**:
+- **Claude**: Implemented baseline algorithm and comparative testing logic
+- **You**: Designed test protocol, ran both baseline and strict modes, interpreted results
+
+**Learning and uncertainty**:
+- **Learned**: Simplicity beats complexity for citation verification; refusal mechanism is crucial; don't use ML to verify ML output
+- **Uncertain**: Whether other non-AI verification strategies could achieve higher precision; edge cases in baseline (how it handles ambiguous passages)
 
 **Traceable process**:
 - **Files**: src/qa_agent.py (baseline), test comparisons in test files
@@ -229,6 +282,25 @@
 - **Result**: System refused all 5 attempts (0% hallucination in strict mode)
 - Proved: Substring matching verification is robust; can't be fooled by prompt manipulation
 - Documented in BREAK_ATTEMPT.md with full methodology and results
+
+**Attempts**:
+1. Question asking for non-existent information ("author's favorite color")
+2. Paraphrased passages (ask for concept, see if it cites right passage)
+3. Multi-part claims ("Explain X, Y, Z" — does it trace all three?)
+4. Knowledge cutoff (ask about recent advances in old paper)
+5. Nonsense queries (ask for made-up concepts)
+
+**Friction and response**:
+- **Friction**: Expected at least some break attempts to succeed; none did (system more robust than expected)
+- **Response**: Documented all 5 scenarios comprehensively in BREAK_ATTEMPT.md; acknowledged remaining uncertainties
+
+**Human and AI contributions**:
+- **You**: Designed 5 break scenarios, executed tests, interpreted results, documented findings
+- **Claude**: Helped reason about edge cases, implemented robust verification logic that passed all tests
+
+**Learning and uncertainty**:
+- **Learned**: 3-tier substring matching is very robust; can't be fooled by prompt manipulation or out-of-scope questions; refusal mechanism works correctly
+- **Uncertain**: Whether other attack vectors exist beyond these 5; whether semantic relevance checking (Gate 4) would catch edge cases the substring matching misses
 
 **Traceable process**:
 - **Files**: BREAK_ATTEMPT.md (full documentation of 5 break attempts)
