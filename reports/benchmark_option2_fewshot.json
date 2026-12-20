@@ -1,0 +1,334 @@
+[
+  {
+    "question": "What is the main architectural innovation proposed in this paper?",
+    "answer": "The paper proposes [Passage 1: \"a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely\"]. More specifically, [Passage 2: \"the Transformer, a model architecture eschewing recurrence and instead relying entirely on an attention mechanism to draw global dependencies between input and output\"]. In fact, [Passage 2: \"the Transformer is the first transduction model relying entirely on self-attention to compute representations of its input and output without using sequence-aligned RNNs or convolution\"]. The innovation replaces traditional approaches by [Passage 10: \"replacing the recurrent layers most commonly used in encoder-decoder architectures with multi-headed self-attention\"].",
+    "paper": "attention_is_all_you_need",
+    "num_passages": 13,
+    "raw_response": "The paper proposes [Passage 1: \"a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely\"]. More specifically, [Passage 2: \"the Transformer, a model architecture eschewing recurrence and instead relying entirely on an attention mechanism to draw global dependencies between input and output\"]. In fact, [Passage 2: \"the Transformer is the first transduction model relying entirely on self-attention to compute representations of its input and output without using sequence-aligned RNNs or convolution\"]. The innovation replaces traditional approaches by [Passage 10: \"replacing the recurrent layers most commonly used in encoder-decoder architectures with multi-headed self-attention\"].",
+    "citations": [
+      "a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely",
+      "the Transformer, a model architecture eschewing recurrence and instead relying entirely on an attention mechanism to draw global dependencies between input and output",
+      "the Transformer is the first transduction model relying entirely on self-attention to compute representations of its input and output without using sequence-aligned RNNs or convolution",
+      "replacing the recurrent layers most commonly used in encoder-decoder architectures with multi-headed self-attention"
+    ],
+    "verified": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "question": "How does the Transformer differ from previous sequence transduction models?",
+    "answer": "The Transformer differs from previous sequence transduction models in several fundamental ways:\n\nFirst, in its core architecture: [Passage 1: \"The dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder\"] whereas [Passage 1: \"the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely\"].\n\nSecond, in its computational approach: [Passage 2: \"In this work we propose the Transformer, a model architecture eschewing recurrence and instead relying entirely on an attention mechanism to draw global dependencies between input and output\"]. This is historically significant because [Passage 2: \"the Transformer is the first transduction model relying entirely on self-attention to compute representations of its input and output without using sequence-aligned RNNs or convolution\"].\n\nThird, in performance characteristics: [Passage 2: \"The Transformer allows for significantly more parallelization and can reach a new state of the art in translation quality after being trained for as little as twelve hours on eight P100 GPUs\"]. Additionally, [Passage 6: \"a self-attention layer connects all positions with a constant number of sequentially executed operations, whereas a recurrent layer requires O(n) sequential operations\"], making the Transformer more efficient for sequence processing.",
+    "paper": "attention_is_all_you_need",
+    "num_passages": 13,
+    "raw_response": "The Transformer differs from previous sequence transduction models in several fundamental ways:\n\nFirst, in its core architecture: [Passage 1: \"The dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder\"] whereas [Passage 1: \"the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely\"].\n\nSecond, in its computational approach: [Passage 2: \"In this work we propose the Transformer, a model architecture eschewing recurrence and instead relying entirely on an attention mechanism to draw global dependencies between input and output\"]. This is historically significant because [Passage 2: \"the Transformer is the first transduction model relying entirely on self-attention to compute representations of its input and output without using sequence-aligned RNNs or convolution\"].\n\nThird, in performance characteristics: [Passage 2: \"The Transformer allows for significantly more parallelization and can reach a new state of the art in translation quality after being trained for as little as twelve hours on eight P100 GPUs\"]. Additionally, [Passage 6: \"a self-attention layer connects all positions with a constant number of sequentially executed operations, whereas a recurrent layer requires O(n) sequential operations\"], making the Transformer more efficient for sequence processing.",
+    "citations": [
+      "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder",
+      "the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely",
+      "In this work we propose the Transformer, a model architecture eschewing recurrence and instead relying entirely on an attention mechanism to draw global dependencies between input and output",
+      "the Transformer is the first transduction model relying entirely on self-attention to compute representations of its input and output without using sequence-aligned RNNs or convolution",
+      "The Transformer allows for significantly more parallelization and can reach a new state of the art in translation quality after being trained for as little as twelve hours on eight P100 GPUs",
+      "a self-attention layer connects all positions with a constant number of sequentially executed operations, whereas a recurrent layer requires O(n) sequential operations"
+    ],
+    "verified": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "question": "What datasets were used to evaluate the Transformer?",
+    "answer": "The Transformer was evaluated on the following datasets:\n\nFor machine translation, [Passage 7: \"the standard WMT 2014 English-German dataset consisting of about 4.5 million sentence pairs\"] and [Passage 7: \"the significantly larger WMT 2014 English-French dataset consisting of 36M sentences\"]. The model's results were measured on [Passage 8: \"the WMT 2014 English-to-German translation task\"] and [Passage 8: \"the WMT 2014 English-to-French translation task\"], with performance evaluated on [Passage 9: \"the development set, newstest2013\"] for English-to-German translation.\n\nFor additional task evaluation, [Passage 9: \"We trained a 4-layer transformer with dmodel = 1024 on the Wall Street Journal (WSJ) portion of the Penn Treebank\"]. Additionally, [Passage 9: \"We also trained it in a semi-supervised setting, using the larger high-confidence and BerkleyParser corpora\"].",
+    "paper": "attention_is_all_you_need",
+    "num_passages": 13,
+    "raw_response": "The Transformer was evaluated on the following datasets:\n\nFor machine translation, [Passage 7: \"the standard WMT 2014 English-German dataset consisting of about 4.5 million sentence pairs\"] and [Passage 7: \"the significantly larger WMT 2014 English-French dataset consisting of 36M sentences\"]. The model's results were measured on [Passage 8: \"the WMT 2014 English-to-German translation task\"] and [Passage 8: \"the WMT 2014 English-to-French translation task\"], with performance evaluated on [Passage 9: \"the development set, newstest2013\"] for English-to-German translation.\n\nFor additional task evaluation, [Passage 9: \"We trained a 4-layer transformer with dmodel = 1024 on the Wall Street Journal (WSJ) portion of the Penn Treebank\"]. Additionally, [Passage 9: \"We also trained it in a semi-supervised setting, using the larger high-confidence and BerkleyParser corpora\"].",
+    "citations": [
+      "the standard WMT 2014 English-German dataset consisting of about 4.5 million sentence pairs",
+      "the significantly larger WMT 2014 English-French dataset consisting of 36M sentences",
+      "the WMT 2014 English-to-German translation task",
+      "the WMT 2014 English-to-French translation task",
+      "the development set, newstest2013",
+      "We trained a 4-layer transformer with dmodel = 1024 on the Wall Street Journal (WSJ) portion of the Penn Treebank",
+      "We also trained it in a semi-supervised setting, using the larger high-confidence and BerkleyParser corpora"
+    ],
+    "verified": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "question": "Describe the multi-head attention mechanism.",
+    "answer": "Multi-head attention works by linearly projecting queries, keys, and values multiple times. [Passage 4: \"Instead of performing a single attention function with dmodel-dimensional keys, values and queries, we found it beneficial to linearly project the queries, keys and values htimes with different, learned linear projections to dk,dkanddvdimensions, respectively. On each of these projected versions of queries, keys and values we then perform the attention function in parallel, yielding dv-dimensional output values. These are concatenated and once again projected, resulting in the final values, as depicted in Figure 2.\"]\n\nThe mechanism is formalized as: [Passage 4: \"MultiHead( Q, K, V ) = Concat(head 1, ...,head h)WO where head i= Attention( QWQi, KWKi, V WVi)\"] with [Passage 4: \"the projections are parameter matrices WQi\u2208Rdmodel\u00d7dk,WKi\u2208Rdmodel\u00d7dk,WVi\u2208Rdmodel\u00d7dv andWO\u2208Rhdv\u00d7dmodel.\"]\n\nThe key benefit is that [Passage 4: \"Multi-head attention allows the model to jointly attend to information from different representation subspaces at different positions. With a single attention head, averaging inhibits this.\"] In the paper's implementation, [Passage 4: \"we employ h= 8 parallel attention layers, or heads. For each of these we use dk=dv=dmodel/h= 64 . Due to the reduced dimension of each head, the total computational cost is similar to that of single-head attention with full dimensionality.\"]",
+    "paper": "attention_is_all_you_need",
+    "num_passages": 13,
+    "raw_response": "Multi-head attention works by linearly projecting queries, keys, and values multiple times. [Passage 4: \"Instead of performing a single attention function with dmodel-dimensional keys, values and queries, we found it beneficial to linearly project the queries, keys and values htimes with different, learned linear projections to dk,dkanddvdimensions, respectively. On each of these projected versions of queries, keys and values we then perform the attention function in parallel, yielding dv-dimensional output values. These are concatenated and once again projected, resulting in the final values, as depicted in Figure 2.\"]\n\nThe mechanism is formalized as: [Passage 4: \"MultiHead( Q, K, V ) = Concat(head 1, ...,head h)WO where head i= Attention( QWQi, KWKi, V WVi)\"] with [Passage 4: \"the projections are parameter matrices WQi\u2208Rdmodel\u00d7dk,WKi\u2208Rdmodel\u00d7dk,WVi\u2208Rdmodel\u00d7dv andWO\u2208Rhdv\u00d7dmodel.\"]\n\nThe key benefit is that [Passage 4: \"Multi-head attention allows the model to jointly attend to information from different representation subspaces at different positions. With a single attention head, averaging inhibits this.\"] In the paper's implementation, [Passage 4: \"we employ h= 8 parallel attention layers, or heads. For each of these we use dk=dv=dmodel/h= 64 . Due to the reduced dimension of each head, the total computational cost is similar to that of single-head attention with full dimensionality.\"]",
+    "citations": [
+      "Instead of performing a single attention function with dmodel-dimensional keys, values and queries, we found it beneficial to linearly project the queries, keys and values htimes with different, learned linear projections to dk,dkanddvdimensions, respectively. On each of these projected versions of queries, keys and values we then perform the attention function in parallel, yielding dv-dimensional output values. These are concatenated and once again projected, resulting in the final values, as depicted in Figure 2.",
+      "MultiHead( Q, K, V ) = Concat(head 1, ...,head h)WO where head i= Attention( QWQi, KWKi, V WVi)",
+      "the projections are parameter matrices WQi\u2208Rdmodel\u00d7dk,WKi\u2208Rdmodel\u00d7dk,WVi\u2208Rdmodel\u00d7dv andWO\u2208Rhdv\u00d7dmodel.",
+      "Multi-head attention allows the model to jointly attend to information from different representation subspaces at different positions. With a single attention head, averaging inhibits this.",
+      "we employ h= 8 parallel attention layers, or heads. For each of these we use dk=dv=dmodel/h= 64 . Due to the reduced dimension of each head, the total computational cost is similar to that of single-head attention with full dimensionality."
+    ],
+    "verified": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "question": "What is the main difference between BERT and previous pre-trained language models?",
+    "answer": "The main difference between BERT and previous pre-trained language models is bidirectionality. [Passage 1: \"Unlike recent language representation models (Peters et al., 2018a; Radford et al., 2018), BERT is designed to pre-train deep bidirectional representations from unlabeled text by jointly conditioning on both left and right context in all layers.\"] [Passage 2: \"Unlike Radford et al. (2018), which uses unidirectional language models for pre-training, BERT uses masked language models to enable pre-trained deep bidirectional representations.\"] \n\nSpecifically, [Passage 4: \"Critically, however, the BERT Transformer uses bidirectional self-attention, while the GPT Transformer uses constrained self-attention where every token can only attend to context to its left.\"]",
+    "paper": "bert",
+    "num_passages": 21,
+    "raw_response": "The main difference between BERT and previous pre-trained language models is bidirectionality. [Passage 1: \"Unlike recent language representation models (Peters et al., 2018a; Radford et al., 2018), BERT is designed to pre-train deep bidirectional representations from unlabeled text by jointly conditioning on both left and right context in all layers.\"] [Passage 2: \"Unlike Radford et al. (2018), which uses unidirectional language models for pre-training, BERT uses masked language models to enable pre-trained deep bidirectional representations.\"] \n\nSpecifically, [Passage 4: \"Critically, however, the BERT Transformer uses bidirectional self-attention, while the GPT Transformer uses constrained self-attention where every token can only attend to context to its left.\"]",
+    "citations": [
+      "Unlike recent language representation models (Peters et al., 2018a; Radford et al., 2018), BERT is designed to pre-train deep bidirectional representations from unlabeled text by jointly conditioning on both left and right context in all layers.",
+      "Unlike Radford et al. (2018), which uses unidirectional language models for pre-training, BERT uses masked language models to enable pre-trained deep bidirectional representations.",
+      "Critically, however, the BERT Transformer uses bidirectional self-attention, while the GPT Transformer uses constrained self-attention where every token can only attend to context to its left."
+    ],
+    "verified": [
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "question": "What are the two pre-training tasks used in BERT?",
+    "answer": "The two pre-training tasks used in BERT are:\n\n[Passage 5: \"Task #1: Masked LM\"] and [Passage 2: \"a 'next sentence prediction' task that jointly pre-trains text-pair representations\"].\n\nMore specifically, [Passage 5: \"we pre-train BERT using two unsupervised tasks\"]. The first task involves [Passage 5: \"mask some percentage of the input tokens at random, and then predict those masked tokens\"]. The second task, [Passage 6: \"Task #2: Next Sentence Prediction (NSP)\"], involves [Passage 6: \"a binarized next sentence prediction task...when choosing the sentences A and B for each pre-training example, 50% of the time B is the actual next sentence that follows A (labeled as IsNext), and 50% of the time it is a random sentence from the corpus (labeled as NotNext)\"].",
+    "paper": "bert",
+    "num_passages": 21,
+    "raw_response": "The two pre-training tasks used in BERT are:\n\n[Passage 5: \"Task #1: Masked LM\"] and [Passage 2: \"a 'next sentence prediction' task that jointly pre-trains text-pair representations\"].\n\nMore specifically, [Passage 5: \"we pre-train BERT using two unsupervised tasks\"]. The first task involves [Passage 5: \"mask some percentage of the input tokens at random, and then predict those masked tokens\"]. The second task, [Passage 6: \"Task #2: Next Sentence Prediction (NSP)\"], involves [Passage 6: \"a binarized next sentence prediction task...when choosing the sentences A and B for each pre-training example, 50% of the time B is the actual next sentence that follows A (labeled as IsNext), and 50% of the time it is a random sentence from the corpus (labeled as NotNext)\"].",
+    "citations": [
+      "Task #1: Masked LM",
+      "we pre-train BERT using two unsupervised tasks",
+      "mask some percentage of the input tokens at random, and then predict those masked tokens",
+      "Task #2: Next Sentence Prediction (NSP)",
+      "a binarized next sentence prediction task...when choosing the sentences A and B for each pre-training example, 50% of the time B is the actual next sentence that follows A (labeled as IsNext), and 50% of the time it is a random sentence from the corpus (labeled as NotNext)"
+    ],
+    "verified": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "question": "Which tasks did BERT achieve state-of-the-art results on?",
+    "answer": "BERT achieved state-of-the-art results on [Passage 1: \"eleven natural language processing tasks, including pushing the GLUE score to 80.5% (7.7% point absolute improvement), MultiNLI accuracy to 86.7% (4.6% absolute improvement), SQuAD v1.1 question answering Test F1 to 93.2 (1.5 point absolute improvement) and SQuAD v2.0 Test F1 to 83.1 (5.1 point absolute improvement)\"].\n\nThe GLUE benchmark includes [Passage 20: \"MNLI Multi-Genre Natural Language Inference\"], [Passage 20: \"QQP Quora Question Pairs\"], [Passage 20: \"QNLI Question Natural Language Inference\"], [Passage 20: \"SST-2 The Stanford Sentiment Treebank\"], [Passage 20: \"CoLA The Corpus of Linguistic Acceptability\"], [Passage 20: \"STS-B The Semantic Textual Similarity Benchmark\"], [Passage 20: \"MRPC Microsoft Research Paraphrase Corpus\"], and [Passage 20: \"RTE Recognizing Textual Entailment\"].\n\nAdditionally, BERT achieved state-of-the-art results on [Passage 10: \"The Situations With Adversarial Generations (SWAG) dataset\"] and [Passage 12: \"the CoNLL-2003 Named Entity Recognition (NER) task\"].",
+    "paper": "bert",
+    "num_passages": 21,
+    "raw_response": "BERT achieved state-of-the-art results on [Passage 1: \"eleven natural language processing tasks, including pushing the GLUE score to 80.5% (7.7% point absolute improvement), MultiNLI accuracy to 86.7% (4.6% absolute improvement), SQuAD v1.1 question answering Test F1 to 93.2 (1.5 point absolute improvement) and SQuAD v2.0 Test F1 to 83.1 (5.1 point absolute improvement)\"].\n\nThe GLUE benchmark includes [Passage 20: \"MNLI Multi-Genre Natural Language Inference\"], [Passage 20: \"QQP Quora Question Pairs\"], [Passage 20: \"QNLI Question Natural Language Inference\"], [Passage 20: \"SST-2 The Stanford Sentiment Treebank\"], [Passage 20: \"CoLA The Corpus of Linguistic Acceptability\"], [Passage 20: \"STS-B The Semantic Textual Similarity Benchmark\"], [Passage 20: \"MRPC Microsoft Research Paraphrase Corpus\"], and [Passage 20: \"RTE Recognizing Textual Entailment\"].\n\nAdditionally, BERT achieved state-of-the-art results on [Passage 10: \"The Situations With Adversarial Generations (SWAG) dataset\"] and [Passage 12: \"the CoNLL-2003 Named Entity Recognition (NER) task\"].",
+    "citations": [
+      "eleven natural language processing tasks, including pushing the GLUE score to 80.5% (7.7% point absolute improvement), MultiNLI accuracy to 86.7% (4.6% absolute improvement), SQuAD v1.1 question answering Test F1 to 93.2 (1.5 point absolute improvement) and SQuAD v2.0 Test F1 to 83.1 (5.1 point absolute improvement)",
+      "MNLI Multi-Genre Natural Language Inference",
+      "QQP Quora Question Pairs",
+      "QNLI Question Natural Language Inference",
+      "SST-2 The Stanford Sentiment Treebank",
+      "CoLA The Corpus of Linguistic Acceptability",
+      "STS-B The Semantic Textual Similarity Benchmark",
+      "MRPC Microsoft Research Paraphrase Corpus",
+      "RTE Recognizing Textual Entailment",
+      "The Situations With Adversarial Generations (SWAG) dataset",
+      "the CoNLL-2003 Named Entity Recognition (NER) task"
+    ],
+    "verified": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "question": "How is fine-tuning performed in BERT?",
+    "answer": "Fine-tuning in BERT is performed as follows:\n\n[Passage 4: \"For fine-tuning, the BERT model is first initialized with the pre-trained parameters, and all of the parameters are fine-tuned using labeled data from the downstream tasks.\"]\n\n[Passage 7: \"Fine-tuning is straightforward since the self-attention mechanism in the Transformer allows BERT to model many downstream tasks\u2014whether they involve single text or text pairs\u2014by swapping out the appropriate inputs and outputs. For each task, we simply plug in the task-specific inputs and outputs into BERT and fine-tune all the parameters end-to-end.\"]\n\nFor specific tasks, task-specific output layers are added. For example, [Passage 4: \"To fine-tune on GLUE, we represent the input sequence (for single sentence or sentence pairs) as described in Section 3, and use the final hidden vector C \u2208 R^H corresponding to the first input token ([CLS]) as the aggregate representation. The only new parameters introduced during fine-tuning are classification layer weights W \u2208 R^(K\u00d7H), where K is the number of labels.\"]\n\nFor question-answering tasks like SQuAD, [Passage 8: \"We only introduce a start vector S \u2208 R^H and an end vector E \u2208 R^H during fine-tuning.\"]\n\n[Passage 7: \"Compared to pre-training, fine-tuning is relatively inexpensive. All of the results in the paper can be replicated in at most 1 hour on a single Cloud TPU, or a few hours on a GPU, starting from the exact same pre-trained model.\"]\n\nThe fine-tuning hyperparameters differ from pre-training: [Passage 18: \"For fine-tuning, most model hyperparameters are the same as in pre-training, with the exception of the batch size, learning rate, and number of training epochs. The optimal hyperparameter values are task-specific, but we found the following range of possible values to work well across all tasks: Batch size: 16, 32; Learning rate (Adam): 5e-5, 3e-5, 2e-5; Number of epochs: 2, 3, 4\"]",
+    "paper": "bert",
+    "num_passages": 21,
+    "raw_response": "Fine-tuning in BERT is performed as follows:\n\n[Passage 4: \"For fine-tuning, the BERT model is first initialized with the pre-trained parameters, and all of the parameters are fine-tuned using labeled data from the downstream tasks.\"]\n\n[Passage 7: \"Fine-tuning is straightforward since the self-attention mechanism in the Transformer allows BERT to model many downstream tasks\u2014whether they involve single text or text pairs\u2014by swapping out the appropriate inputs and outputs. For each task, we simply plug in the task-specific inputs and outputs into BERT and fine-tune all the parameters end-to-end.\"]\n\nFor specific tasks, task-specific output layers are added. For example, [Passage 4: \"To fine-tune on GLUE, we represent the input sequence (for single sentence or sentence pairs) as described in Section 3, and use the final hidden vector C \u2208 R^H corresponding to the first input token ([CLS]) as the aggregate representation. The only new parameters introduced during fine-tuning are classification layer weights W \u2208 R^(K\u00d7H), where K is the number of labels.\"]\n\nFor question-answering tasks like SQuAD, [Passage 8: \"We only introduce a start vector S \u2208 R^H and an end vector E \u2208 R^H during fine-tuning.\"]\n\n[Passage 7: \"Compared to pre-training, fine-tuning is relatively inexpensive. All of the results in the paper can be replicated in at most 1 hour on a single Cloud TPU, or a few hours on a GPU, starting from the exact same pre-trained model.\"]\n\nThe fine-tuning hyperparameters differ from pre-training: [Passage 18: \"For fine-tuning, most model hyperparameters are the same as in pre-training, with the exception of the batch size, learning rate, and number of training epochs. The optimal hyperparameter values are task-specific, but we found the following range of possible values to work well across all tasks: Batch size: 16, 32; Learning rate (Adam): 5e-5, 3e-5, 2e-5; Number of epochs: 2, 3, 4\"]",
+    "citations": [
+      "For fine-tuning, the BERT model is first initialized with the pre-trained parameters, and all of the parameters are fine-tuned using labeled data from the downstream tasks.",
+      "Fine-tuning is straightforward since the self-attention mechanism in the Transformer allows BERT to model many downstream tasks\u2014whether they involve single text or text pairs\u2014by swapping out the appropriate inputs and outputs. For each task, we simply plug in the task-specific inputs and outputs into BERT and fine-tune all the parameters end-to-end.",
+      "To fine-tune on GLUE, we represent the input sequence (for single sentence or sentence pairs) as described in Section 3, and use the final hidden vector C \u2208 R^H corresponding to the first input token ([CLS]) as the aggregate representation. The only new parameters introduced during fine-tuning are classification layer weights W \u2208 R^(K\u00d7H), where K is the number of labels.",
+      "We only introduce a start vector S \u2208 R^H and an end vector E \u2208 R^H during fine-tuning.",
+      "Compared to pre-training, fine-tuning is relatively inexpensive. All of the results in the paper can be replicated in at most 1 hour on a single Cloud TPU, or a few hours on a GPU, starting from the exact same pre-trained model.",
+      "For fine-tuning, most model hyperparameters are the same as in pre-training, with the exception of the batch size, learning rate, and number of training epochs. The optimal hyperparameter values are task-specific, but we found the following range of possible values to work well across all tasks: Batch size: 16, 32; Learning rate (Adam): 5e-5, 3e-5, 2e-5; Number of epochs: 2, 3, 4"
+    ],
+    "verified": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "question": "What dataset was used to train GPT-2?",
+    "answer": "GATE_FAIL: Insufficient passages. The provided passages do not contain text directly answering this question.\n\nThe passages provided are from a paper about Nyquist sinc sequences and optical time division multiplexing. They contain no information about GPT-2, language model training, or datasets for training neural networks.",
+    "paper": "gpt2",
+    "num_passages": 11,
+    "raw_response": "GATE_FAIL: Insufficient passages. The provided passages do not contain text directly answering this question.\n\nThe passages provided are from a paper about Nyquist sinc sequences and optical time division multiplexing. They contain no information about GPT-2, language model training, or datasets for training neural networks.",
+    "citations": [],
+    "verified": []
+  },
+  {
+    "question": "How large was the GPT-2 model that achieved the best results?",
+    "answer": "GATE_FAIL: Insufficient passages. The provided passages do not contain text directly answering this question.\n\nThe passages provided are from an academic paper on \"Complementary Fractional Dimensional Order of Nyquist Sinc Sequences for Time Division Multiplexing\" and discuss telecommunications, optical signal processing, and fractional calculus. They contain no information about GPT-2 or language model sizes.",
+    "paper": "gpt2",
+    "num_passages": 11,
+    "raw_response": "GATE_FAIL: Insufficient passages. The provided passages do not contain text directly answering this question.\n\nThe passages provided are from an academic paper on \"Complementary Fractional Dimensional Order of Nyquist Sinc Sequences for Time Division Multiplexing\" and discuss telecommunications, optical signal processing, and fractional calculus. They contain no information about GPT-2 or language model sizes.",
+    "citations": [],
+    "verified": []
+  },
+  {
+    "question": "What zero-shot tasks did GPT-2 demonstrate capability on?",
+    "answer": "GATE_FAIL: Insufficient passages. The provided passages do not contain text directly answering this question.\n\nThe passages provided are from a telecommunications/signal processing paper focused on Nyquist sinc sequences and optical time division multiplexing. They contain no information about GPT-2 or its zero-shot task capabilities. To answer your question about GPT-2's zero-shot capabilities, passages from the actual GPT-2 paper would be needed.",
+    "paper": "gpt2",
+    "num_passages": 11,
+    "raw_response": "GATE_FAIL: Insufficient passages. The provided passages do not contain text directly answering this question.\n\nThe passages provided are from a telecommunications/signal processing paper focused on Nyquist sinc sequences and optical time division multiplexing. They contain no information about GPT-2 or its zero-shot task capabilities. To answer your question about GPT-2's zero-shot capabilities, passages from the actual GPT-2 paper would be needed.",
+    "citations": [],
+    "verified": []
+  },
+  {
+    "question": "How does GPT-2 perform machine translation without being trained on that task?",
+    "answer": "GATE_FAIL: Insufficient passages. The provided passages do not contain text directly answering this question.\n\nThe passages provided are about Nyquist sinc sequences and time division multiplexing in telecommunications. They contain no information about GPT-2, machine translation, language models, or the question asked.",
+    "paper": "gpt2",
+    "num_passages": 11,
+    "raw_response": "GATE_FAIL: Insufficient passages. The provided passages do not contain text directly answering this question.\n\nThe passages provided are about Nyquist sinc sequences and time division multiplexing in telecommunications. They contain no information about GPT-2, machine translation, language models, or the question asked.",
+    "citations": [],
+    "verified": []
+  },
+  {
+    "question": "What problem does deep residual learning address?",
+    "answer": "Deep residual learning addresses two interconnected problems with training very deep neural networks.\n\nFirst, [Passage 1: \"Deeper neural networks are more difficult to train. We present a residual learning framework to ease the training of networks that are substantially deeper than those used previously.\"]\n\nMore specifically, [Passage 2: \"When deeper networks are able to start converging, a degradation problem has been exposed: with the network depth increasing, accuracy gets saturated (which might be unsurprising) and then degrades rapidly.\"] The paper explains that [Passage 2: \"In this paper, we address the degradation problem by introducing a deep residual learning framework.\"]\n\nThis degradation problem indicates that [Passage 2: \"not all systems are similarly easy to optimize\"], particularly when attempting to train substantially deeper networks.",
+    "paper": "resnet",
+    "num_passages": 21,
+    "raw_response": "Deep residual learning addresses two interconnected problems with training very deep neural networks.\n\nFirst, [Passage 1: \"Deeper neural networks are more difficult to train. We present a residual learning framework to ease the training of networks that are substantially deeper than those used previously.\"]\n\nMore specifically, [Passage 2: \"When deeper networks are able to start converging, a degradation problem has been exposed: with the network depth increasing, accuracy gets saturated (which might be unsurprising) and then degrades rapidly.\"] The paper explains that [Passage 2: \"In this paper, we address the degradation problem by introducing a deep residual learning framework.\"]\n\nThis degradation problem indicates that [Passage 2: \"not all systems are similarly easy to optimize\"], particularly when attempting to train substantially deeper networks.",
+    "citations": [
+      "Deeper neural networks are more difficult to train. We present a residual learning framework to ease the training of networks that are substantially deeper than those used previously.",
+      "When deeper networks are able to start converging, a degradation problem has been exposed: with the network depth increasing, accuracy gets saturated (which might be unsurprising) and then degrades rapidly.",
+      "In this paper, we address the degradation problem by introducing a deep residual learning framework.",
+      "not all systems are similarly easy to optimize"
+    ],
+    "verified": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "question": "How do skip connections help in training very deep networks?",
+    "answer": "Skip connections help training very deep networks by enabling optimization of residual mappings rather than unreferenced mappings. [Passage 2: \"Instead of hoping each few stacked layers directly fit a desired underlying mapping, we explicitly let these layers fit a residual mapping.\"]\n\nThe core benefit is: [Passage 2: \"We hypothesize that it is easier to optimize the residual mapping than to optimize the original, unreferenced mapping.\"] More specifically, [Passage 2: \"To the extreme, if an identity mapping were optimal, it would be easier to push the residual to zero than to fit an identity mapping by a stack of nonlinear layers.\"]\n\nThe skip connections are implemented as: [Passage 2: \"The formulation of F(x)+x can be realized by feedforward neural networks with 'shortcut connections' (Fig. 2). Shortcut connections [2, 34, 49] are those skipping one or more layers.\"] Importantly, [Passage 2: \"Identity shortcut connections add neither extra parameter nor computational complexity. The entire network can still be trained end-to-end by SGD with backpropagation, and can be easily implemented using common libraries ( e.g., Caffe [19]) without modifying the solvers.\"]\n\nThe reformulation facilitates optimization by [Passage 4: \"With the residual learning reformulation, if identity mappings are optimal, the solvers may simply drive the weights of the multiple nonlinear layers toward zero to approach identity mappings. In real cases, it is unlikely that identity mappings are optimal, but our reformulation may help to precondition the problem. If the optimal function is closer to an identity mapping than to a zero mapping, it should be easier for the solver to find the perturbations with reference to an identity mapping, than to learn the function as a new one.\"]\n\nEmpirically, [Passage 4: \"We show by experiments (Fig. 7) that the learned residual functions in general have small responses, suggesting that identity mappings provide reasonable preconditioning.\"]",
+    "paper": "resnet",
+    "num_passages": 21,
+    "raw_response": "Skip connections help training very deep networks by enabling optimization of residual mappings rather than unreferenced mappings. [Passage 2: \"Instead of hoping each few stacked layers directly fit a desired underlying mapping, we explicitly let these layers fit a residual mapping.\"]\n\nThe core benefit is: [Passage 2: \"We hypothesize that it is easier to optimize the residual mapping than to optimize the original, unreferenced mapping.\"] More specifically, [Passage 2: \"To the extreme, if an identity mapping were optimal, it would be easier to push the residual to zero than to fit an identity mapping by a stack of nonlinear layers.\"]\n\nThe skip connections are implemented as: [Passage 2: \"The formulation of F(x)+x can be realized by feedforward neural networks with 'shortcut connections' (Fig. 2). Shortcut connections [2, 34, 49] are those skipping one or more layers.\"] Importantly, [Passage 2: \"Identity shortcut connections add neither extra parameter nor computational complexity. The entire network can still be trained end-to-end by SGD with backpropagation, and can be easily implemented using common libraries ( e.g., Caffe [19]) without modifying the solvers.\"]\n\nThe reformulation facilitates optimization by [Passage 4: \"With the residual learning reformulation, if identity mappings are optimal, the solvers may simply drive the weights of the multiple nonlinear layers toward zero to approach identity mappings. In real cases, it is unlikely that identity mappings are optimal, but our reformulation may help to precondition the problem. If the optimal function is closer to an identity mapping than to a zero mapping, it should be easier for the solver to find the perturbations with reference to an identity mapping, than to learn the function as a new one.\"]\n\nEmpirically, [Passage 4: \"We show by experiments (Fig. 7) that the learned residual functions in general have small responses, suggesting that identity mappings provide reasonable preconditioning.\"]",
+    "citations": [
+      "Instead of hoping each few stacked layers directly fit a desired underlying mapping, we explicitly let these layers fit a residual mapping.",
+      "We hypothesize that it is easier to optimize the residual mapping than to optimize the original, unreferenced mapping.",
+      "To the extreme, if an identity mapping were optimal, it would be easier to push the residual to zero than to fit an identity mapping by a stack of nonlinear layers.",
+      "Identity shortcut connections add neither extra parameter nor computational complexity. The entire network can still be trained end-to-end by SGD with backpropagation, and can be easily implemented using common libraries ( e.g., Caffe [19]) without modifying the solvers.",
+      "With the residual learning reformulation, if identity mappings are optimal, the solvers may simply drive the weights of the multiple nonlinear layers toward zero to approach identity mappings. In real cases, it is unlikely that identity mappings are optimal, but our reformulation may help to precondition the problem. If the optimal function is closer to an identity mapping than to a zero mapping, it should be easier for the solver to find the perturbations with reference to an identity mapping, than to learn the function as a new one.",
+      "We show by experiments (Fig. 7) that the learned residual functions in general have small responses, suggesting that identity mappings provide reasonable preconditioning."
+    ],
+    "verified": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "question": "What datasets were used to benchmark ResNet?",
+    "answer": "ResNet was benchmarked on the following datasets:\n\n[Passage 1: \"On the ImageNet dataset we evaluate residual nets with a depth of up to 152 layers\"]\n\n[Passage 1: \"We also present analysis on CIFAR-10 with 100 and 1000 layers\"]\n\n[Passage 7: \"We evaluate our method on the ImageNet 2012 classi\ufb01cation dataset [36]\"]\n\n[Passage 10: \"We conducted more studies on the CIFAR-10 dataset [20], which consists of 50k training images and 10k testing images in 10 classes\"]\n\nFor object detection tasks, [Passage 13: \"Table 7 and 8 show the object detection baseline results on PASCAL VOC 2007 and 2012 [5] and COCO [26]\"]\n\nAdditionally, [Passage 1: \"we obtain a 28% relative improvement on the COCO object detection dataset\"]",
+    "paper": "resnet",
+    "num_passages": 21,
+    "raw_response": "ResNet was benchmarked on the following datasets:\n\n[Passage 1: \"On the ImageNet dataset we evaluate residual nets with a depth of up to 152 layers\"]\n\n[Passage 1: \"We also present analysis on CIFAR-10 with 100 and 1000 layers\"]\n\n[Passage 7: \"We evaluate our method on the ImageNet 2012 classi\ufb01cation dataset [36]\"]\n\n[Passage 10: \"We conducted more studies on the CIFAR-10 dataset [20], which consists of 50k training images and 10k testing images in 10 classes\"]\n\nFor object detection tasks, [Passage 13: \"Table 7 and 8 show the object detection baseline results on PASCAL VOC 2007 and 2012 [5] and COCO [26]\"]\n\nAdditionally, [Passage 1: \"we obtain a 28% relative improvement on the COCO object detection dataset\"]",
+    "citations": [
+      "On the ImageNet dataset we evaluate residual nets with a depth of up to 152 layers",
+      "We also present analysis on CIFAR-10 with 100 and 1000 layers",
+      "We evaluate our method on the ImageNet 2012 classi\ufb01cation dataset [36]",
+      "We conducted more studies on the CIFAR-10 dataset [20], which consists of 50k training images and 10k testing images in 10 classes",
+      "Table 7 and 8 show the object detection baseline results on PASCAL VOC 2007 and 2012 [5] and COCO [26]",
+      "we obtain a 28% relative improvement on the COCO object detection dataset"
+    ],
+    "verified": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "question": "What was the main contribution of the VGG network?",
+    "answer": "The main contribution of the VGG network is [Passage 1: \"a thorough evaluation of networks of increasing depth using an architecture with verysmall( 3\u00d73)convolution\ufb01lters,whichshowsthatasigni\ufb01cantimprove ment on the prior-art con\ufb01gurations can be achieved by pushing th e depth to 16\u201319 weight layers\"]. \n\nThe paper demonstrates that [Passage 1: \"did not depart from the classical ConvNet architecture of LeCunetal. (1989), but improved it by substantially increasingthedepth\"].",
+    "paper": "vgg",
+    "num_passages": 14,
+    "raw_response": "The main contribution of the VGG network is [Passage 1: \"a thorough evaluation of networks of increasing depth using an architecture with verysmall( 3\u00d73)convolution\ufb01lters,whichshowsthatasigni\ufb01cantimprove ment on the prior-art con\ufb01gurations can be achieved by pushing th e depth to 16\u201319 weight layers\"]. \n\nThe paper demonstrates that [Passage 1: \"did not depart from the classical ConvNet architecture of LeCunetal. (1989), but improved it by substantially increasingthedepth\"].",
+    "citations": [
+      "a thorough evaluation of networks of increasing depth using an architecture with verysmall( 3\u00d73)convolution\ufb01lters,whichshowsthatasigni\ufb01cantimprove ment on the prior-art con\ufb01gurations can be achieved by pushing th e depth to 16\u201319 weight layers",
+      "did not depart from the classical ConvNet architecture of LeCunetal. (1989), but improved it by substantially increasingthedepth"
+    ],
+    "verified": [
+      false,
+      false
+    ]
+  },
+  {
+    "question": "How does using multiple small convolutional filters compare to fewer large filters?",
+    "answer": "The paper proposes that using multiple small convolutional filters provides significant advantages over fewer large filters:\n\n[Passage 2: \"So what have we gained by using, for instance, a stack of three 3\u00d73 conv. layers instead of a single 7\u00d77 layer? First, we incorporate three non-linear rectification layers instead of a single one, which makes the decision function more discriminative. Second, we decrease the number of parameters: assuming that both the input and the output of a three-layer 3\u00d73 convolution stack has C channels, the stack is parametrised by 3(32C2) = 27C2 weights; at the same time, a single 7\u00d77 conv. layer would require 72C2 = 49C2 parameters, i.e. 81% more.\"]\n\nThe authors experimentally validate this advantage: [Passage 6: \"We also compared the net B with a shallow net with five 5\u00d75 conv. layers, which was derived from B by replacing each pair of 3\u00d73 conv. layers with a single 5\u00d75 conv. layer (which has the same receptive field as explained in Sect. 2.3). The top-1 error of the shallow net was measured to be 7% higher than that of B (on a center crop), which confirms that a deep net with small filters outperforms a shallow net with larger filters.\"]",
+    "paper": "vgg",
+    "num_passages": 14,
+    "raw_response": "The paper proposes that using multiple small convolutional filters provides significant advantages over fewer large filters:\n\n[Passage 2: \"So what have we gained by using, for instance, a stack of three 3\u00d73 conv. layers instead of a single 7\u00d77 layer? First, we incorporate three non-linear rectification layers instead of a single one, which makes the decision function more discriminative. Second, we decrease the number of parameters: assuming that both the input and the output of a three-layer 3\u00d73 convolution stack has C channels, the stack is parametrised by 3(32C2) = 27C2 weights; at the same time, a single 7\u00d77 conv. layer would require 72C2 = 49C2 parameters, i.e. 81% more.\"]\n\nThe authors experimentally validate this advantage: [Passage 6: \"We also compared the net B with a shallow net with five 5\u00d75 conv. layers, which was derived from B by replacing each pair of 3\u00d73 conv. layers with a single 5\u00d75 conv. layer (which has the same receptive field as explained in Sect. 2.3). The top-1 error of the shallow net was measured to be 7% higher than that of B (on a center crop), which confirms that a deep net with small filters outperforms a shallow net with larger filters.\"]",
+    "citations": [
+      "So what have we gained by using, for instance, a stack of three 3\u00d73 conv. layers instead of a single 7\u00d77 layer? First, we incorporate three non-linear rectification layers instead of a single one, which makes the decision function more discriminative. Second, we decrease the number of parameters: assuming that both the input and the output of a three-layer 3\u00d73 convolution stack has C channels, the stack is parametrised by 3(32C2) = 27C2 weights; at the same time, a single 7\u00d77 conv. layer would require 72C2 = 49C2 parameters, i.e. 81% more.",
+      "We also compared the net B with a shallow net with five 5\u00d75 conv. layers, which was derived from B by replacing each pair of 3\u00d73 conv. layers with a single 5\u00d75 conv. layer (which has the same receptive field as explained in Sect. 2.3). The top-1 error of the shallow net was measured to be 7% higher than that of B (on a center crop), which confirms that a deep net with small filters outperforms a shallow net with larger filters."
+    ],
+    "verified": [
+      false,
+      false
+    ]
+  },
+  {
+    "question": "What datasets were used to train and evaluate VGG networks?",
+    "answer": "The VGG networks were trained and evaluated on the following datasets:\n\n**Primary Training and Classification Dataset:**\n[Passage 4: \"ILSVRC-2012 dataset (which was used for ILSVRC 2012\u20132014 challenges). The dataset includes images of 1000 classes, and is split into three sets: training (1.3M images), validation (50K images), and testing (100K images with held-out class labels).\"]\n\n**Generalization Evaluation Datasets:**\nAdditionally, [Passage 12: \"the evaluation on the image classification task of PASCAL VOC-2007 and VOC-2012 benchmarks (Everingham et al., 2015). These datasets contain 10K and 22.5K images respectively, and each image is annotated with one or several labels, corresponding to 20 object categories.\"]\n\nThe paper also evaluated the networks on [Passage 12: \"Caltech-101 (Fei-Fei et al., 2004) and Caltech-256 (Griffin et al., 2007) image classification benchmarks. Caltech-101 contains 9K images labelled into 102 classes (101 object categories and a background class), while Caltech-256 is larger with 31K images and 257 classes.\"]\n\nThe networks were further evaluated on [Passage 13: \"the PASCAL VOC-2012 action classification task (Everingham et al., 2015). The dataset contains 4.6K training images, labelled into 11 classes.\"]",
+    "paper": "vgg",
+    "num_passages": 14,
+    "raw_response": "The VGG networks were trained and evaluated on the following datasets:\n\n**Primary Training and Classification Dataset:**\n[Passage 4: \"ILSVRC-2012 dataset (which was used for ILSVRC 2012\u20132014 challenges). The dataset includes images of 1000 classes, and is split into three sets: training (1.3M images), validation (50K images), and testing (100K images with held-out class labels).\"]\n\n**Generalization Evaluation Datasets:**\nAdditionally, [Passage 12: \"the evaluation on the image classification task of PASCAL VOC-2007 and VOC-2012 benchmarks (Everingham et al., 2015). These datasets contain 10K and 22.5K images respectively, and each image is annotated with one or several labels, corresponding to 20 object categories.\"]\n\nThe paper also evaluated the networks on [Passage 12: \"Caltech-101 (Fei-Fei et al., 2004) and Caltech-256 (Griffin et al., 2007) image classification benchmarks. Caltech-101 contains 9K images labelled into 102 classes (101 object categories and a background class), while Caltech-256 is larger with 31K images and 257 classes.\"]\n\nThe networks were further evaluated on [Passage 13: \"the PASCAL VOC-2012 action classification task (Everingham et al., 2015). The dataset contains 4.6K training images, labelled into 11 classes.\"]",
+    "citations": [
+      "ILSVRC-2012 dataset (which was used for ILSVRC 2012\u20132014 challenges). The dataset includes images of 1000 classes, and is split into three sets: training (1.3M images), validation (50K images), and testing (100K images with held-out class labels).",
+      "the evaluation on the image classification task of PASCAL VOC-2007 and VOC-2012 benchmarks (Everingham et al., 2015). These datasets contain 10K and 22.5K images respectively, and each image is annotated with one or several labels, corresponding to 20 object categories.",
+      "Caltech-101 (Fei-Fei et al., 2004) and Caltech-256 (Griffin et al., 2007) image classification benchmarks. Caltech-101 contains 9K images labelled into 102 classes (101 object categories and a background class), while Caltech-256 is larger with 31K images and 257 classes.",
+      "the PASCAL VOC-2012 action classification task (Everingham et al., 2015). The dataset contains 4.6K training images, labelled into 11 classes."
+    ],
+    "verified": [
+      false,
+      false,
+      false,
+      false
+    ]
+  }
+]

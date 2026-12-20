@@ -61,7 +61,13 @@ def run_benchmark():
             paper_title=paper.get("title", paper_id),
         )
 
-        answer_text = result.get("answer", "")
+        answer_text = result.get("answer") or ""
+
+        # Skip if error or no answer
+        if result.get("error") or not answer_text:
+            print(f"SKIP" if result.get("error") else "")
+            results.append(result)
+            continue
 
         # Extract and verify citations
         citation_objs = extractor.extract_citations_from_answer(answer_text)
