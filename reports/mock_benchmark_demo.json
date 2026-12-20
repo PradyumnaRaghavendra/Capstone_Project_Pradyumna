@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "run_type": "mock_demo",
+    "total_questions": 2,
+    "precision": 1.0,
+    "fabrication_rate": 0.0
+  },
+  "results": [
+    {
+      "paper_id": "attention_is_all_you_need",
+      "question": "What is the main architectural innovation?",
+      "citations_verified": 1,
+      "citations_total": 1,
+      "precision": 1.0,
+      "fabrication_rate": 0.0,
+      "status": "PASS"
+    },
+    {
+      "paper_id": "bert",
+      "question": "What is the main difference between BERT and previous models?",
+      "citations_verified": 1,
+      "citations_total": 1,
+      "precision": 1.0,
+      "fabrication_rate": 0.0,
+      "status": "PASS"
+    }
+  ]
+}
