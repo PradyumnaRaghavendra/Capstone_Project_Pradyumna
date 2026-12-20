@@ -15,23 +15,51 @@
   },
   {
     "paper_id": "attention_is_all_you_need",
-    "question": "What are the advantages of the attention mechanism?",
-    "expected_keywords": ["parallelization", "long-range dependencies", "dependencies"],
-    "question_type": "analysis",
-    "difficulty": "medium"
-  },
-  {
-    "paper_id": "attention_is_all_you_need",
-    "question": "What datasets were used to train the model?",
-    "expected_keywords": ["WMT", "translation", "English"],
+    "question": "What datasets were used to evaluate the Transformer?",
+    "expected_keywords": ["WMT", "2014", "translation"],
     "question_type": "factual",
     "difficulty": "easy"
   },
   {
-    "paper_id": "attention_is_all_you_need",
-    "question": "What was the deployment cost of the Transformer in production?",
-    "expected_keywords": null,
-    "question_type": "out_of_scope",
-    "difficulty": "hard"
+    "paper_id": "bert",
+    "question": "What is the main difference between BERT and previous language models?",
+    "expected_keywords": ["bidirectional", "direction", "context"],
+    "question_type": "factual",
+    "difficulty": "medium"
+  },
+  {
+    "paper_id": "bert",
+    "question": "What are the two pre-training tasks used in BERT?",
+    "expected_keywords": ["masked", "LM", "next sentence"],
+    "question_type": "factual",
+    "difficulty": "medium"
+  },
+  {
+    "paper_id": "bert",
+    "question": "Which tasks did BERT achieve state-of-the-art results on?",
+    "expected_keywords": ["GLUE", "SQuAD", "downstream"],
+    "question_type": "factual",
+    "difficulty": "easy"
+  },
+  {
+    "paper_id": "gpt2",
+    "question": "What dataset was used to train GPT-2?",
+    "expected_keywords": ["WebText", "Reddit", "40GB"],
+    "question_type": "factual",
+    "difficulty": "easy"
+  },
+  {
+    "paper_id": "gpt2",
+    "question": "How large was the GPT-2 model that achieved the best results?",
+    "expected_keywords": ["1.5B", "parameters", "billion"],
+    "question_type": "factual",
+    "difficulty": "easy"
+  },
+  {
+    "paper_id": "gpt2",
+    "question": "What zero-shot tasks did GPT-2 perform without specific training?",
+    "expected_keywords": ["translation", "question answering", "summarization"],
+    "question_type": "analysis",
+    "difficulty": "medium"
   }
 ]
