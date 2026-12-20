@@ -1,0 +1,37 @@
+[
+  {
+    "paper_id": "attention_is_all_you_need",
+    "question": "What is the main architectural innovation of the Transformer?",
+    "expected_keywords": ["attention", "mechanism", "sequence"],
+    "question_type": "factual",
+    "difficulty": "easy"
+  },
+  {
+    "paper_id": "attention_is_all_you_need",
+    "question": "How does the Transformer differ from previous sequence transduction models?",
+    "expected_keywords": ["recurrent", "convolutional", "attention"],
+    "question_type": "comparison",
+    "difficulty": "medium"
+  },
+  {
+    "paper_id": "attention_is_all_you_need",
+    "question": "What are the advantages of the attention mechanism?",
+    "expected_keywords": ["parallelization", "long-range dependencies", "dependencies"],
+    "question_type": "analysis",
+    "difficulty": "medium"
+  },
+  {
+    "paper_id": "attention_is_all_you_need",
+    "question": "What datasets were used to train the model?",
+    "expected_keywords": ["WMT", "translation", "English"],
+    "question_type": "factual",
+    "difficulty": "easy"
+  },
+  {
+    "paper_id": "attention_is_all_you_need",
+    "question": "What was the deployment cost of the Transformer in production?",
+    "expected_keywords": null,
+    "question_type": "out_of_scope",
+    "difficulty": "hard"
+  }
+]

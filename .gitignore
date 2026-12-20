@@ -1,0 +1,57 @@
+# Environment & secrets
+.env
+.env.local
+.env*.local
+secrets.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Data & outputs (private/large)
+data/papers/  # Test papers (not in repo)
+output/       # Generated outputs
+reports/      # May contain sensitive results
+*.pdf         # Papers themselves (don't commit)
+
+# Generated
+*.log
+.DS_Store
+
+# Notebooks
+.ipynb_checkpoints/
+*.ipynb
