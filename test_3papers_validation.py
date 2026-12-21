@@ -99,7 +99,7 @@ def run_validation(pdf_path, questions, paper_title="Paper"):
         "answered_count": answered_count,
         "total_citations": total_citations,
         "verified_citations": verified_citations,
-        "precision": precision
+        "refused_citations": total_citations - verified_citations
     }
 
 
