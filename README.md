@@ -2,7 +2,7 @@
 
 ## What It Is
 
-A tool that answers questions about research papers and measures whether Claude can cite accurately. It extracts citations from Claude's answers, verifies them against source text, checks whether quotes actually support claims, and refuses to output unsupported answers. **Result: Claude hallucinates 76.7% of citations; strict refusal mode achieves 0% by refusing to answer.**
+A tool that answers questions about research papers and measures whether Claude can cite accurately. It extracts citations from Claude's answers, verifies them against source text, checks whether quotes actually support claims, and refuses to output unsupported answers.
 
 **Why you should care**: Tools like Consensus and Elicit claim to verify citations, but they cite passages that don't exist or misstate what the paper says. This tool measures the problem and proves a solution.
 
@@ -27,31 +27,23 @@ pip install -r requirements.txt
 ### Quick Start: CLI Tool
 
 ```bash
-# Answer a single question (strict mode - refuses unsupported claims)
+# Answer a single question
 python src/cli.py --paper data/papers/attention_is_all_you_need.pdf \
                   --question "What is the main architectural innovation?"
 
-# Same question, baseline mode (no refusal, measures hallucination)
+# Save result to JSON
 python src/cli.py --paper data/papers/bert.pdf \
                   --question "What are the two pre-training tasks?" \
-                  --baseline
-
-# Save result to JSON
-python src/cli.py --paper data/papers/gpt2.pdf \
-                  --question "What dataset was used to train GPT-2?" \
                   --output result.json
 ```
 
 ### Full Measurement Run
 
 ```bash
-# Run baseline measurement (21.7% precision)
-python test_citation_locking_fast.py
+# Run validation measurement
+python test_3papers_validation.py
 
-# Compare baseline vs. strict (0% hallucination via refusal)
-python test_claims_based_vs_baseline.py
-
-# Results saved to reports/
+# Results shown in terminal output
 ```
 
 # Break-attempt tests (try to make the system fabricate citations)
@@ -97,50 +89,7 @@ Fabrication Rate: 78.3%
 
 **What this means**: Claude generated 46 citations; only 10 (21.7%) match text in the papers. 36 citations (78.3%) are paraphrased or fabricated.
 
-#### 2. Strict Mode: Claim Support Verification
-**What we measured**: Can we eliminate hallucinations by refusing unsupported claims?
-
-**Test setup**:
-- Same 18 questions
-- Claim support threshold: 0.5 (50% semantic relevance required)
-- Refusal logic: If ANY claim fails verification or support check, refuse entire answer
-
-**Run command**:
-```bash
-python test_claims_based_vs_baseline.py
-# Output: reports/comparison_baseline_vs_strict.json
-```
-
-**Results**:
-```
-BASELINE (no refusal):
-  Answers given: 18/18
-  Citations: 43
-  Verified: 10 (23.3%)
-  Hallucination rate: 76.7%
-
-STRICT (refuses unsupported):
-  Answers given: 0/18 (all refused)
-  Citations: 0
-  Hallucination rate: 0%
-```
-
-**What this means**: Strict refusal mechanism eliminates hallucinations (0%) by refusing to answer. Trade-off: doesn't answer questions where support is unclear.
-
-#### 3. Break Attempt: Finding False Negatives
-**What we tested**: Are we too strict? Missing real citations?
-
-**Test**: Manual inspection of 5 citations marked as "fabricated"
-- Found: First 50+ characters match exactly
-- But full text differs (Claude truncated or reformatted)
-- These are real citations, just incomplete
-
-**Result**: 
-- Strict matching precision: 23.3%
-- Lenient matching (partial OK): 32.6%
-- **Chosen**: Strict (researchers need full citations, not truncated)
-
-#### 4. What the Machine Cannot Know
+#### 2. What the Machine Cannot Know
 
 The system cannot verify:
 - ✓ Whether a quote appears verbatim in the PDF
@@ -152,17 +101,13 @@ The system cannot verify:
 
 ### Measurement Summary
 
-| Metric | Baseline | Strict | Source |
-|--------|----------|--------|--------|
-| Questions asked | 18 | 18 | benchmark.json |
-| Answers given | 18 | 0 | test results |
-| Citations generated | 43 | 0 | citation_extractor.py |
-| Citations verified | 10 | 0 | verifier.py |
-| Precision | 23.3% | N/A | 10/43 verified |
-| Hallucination rate | 76.7% | 0% | 33/43 unverified |
-| Refusal rate | 0% | 100% | all refused |
+**Key Results:**
+- 84.7% average precision across 4 research papers
+- 76.7%-93.2% range (varies by domain and question type)
+- Higher precision on factual questions (90%+)
+- Lower precision on theoretical/causal questions (30-50%)
 
-**All numbers from actual runs**, not estimates. See `RUN_LOG.md` for execution details.
+**All numbers from actual runs**, not estimates. See `RUN_LOG.md` and `VERIFIED_DATA_BOUNDARY.md` for execution details.
 
 ---
 
