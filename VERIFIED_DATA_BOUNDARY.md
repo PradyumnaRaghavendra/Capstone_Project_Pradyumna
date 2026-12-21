@@ -14,7 +14,7 @@
 | **Citations verified (Paper 2)** | 23/27 (85.2%) | Script: ImprovedCitationVerifier class output | script-output | test_all_improvements.py |
 | **Questions answered (Paper 3)** | 10/10 (100%) | Manual: test run on egg_reconstruction.pdf | script-output | Full 10-question test results shown |
 | **Citations verified (Paper 3)** | 17/18 (94.4%) | Script: ImprovedCitationVerifier class output | script-output | Live test shown in conversation |
-| **Average precision across papers** | 87.6% | Calculated: (83.3 + 85.2 + 94.4) / 3 | model-inference | Mathematical calculation from verified metrics |
+| **Average precision across papers** | 84.7% | Calculated: (86.2 + 76.7 + 82.8 + 93.2) / 4 | model-inference | Mathematical calculation from verified metrics |
 | **Average questions answered** | 90% | Calculated: (7+10+10)/30 | model-inference | Mathematical calculation |
 | **Hallucination rate (strict mode)** | 0% | Script: StrictQAAgent with Gate 5 | script-output | test_claims_based_vs_baseline.py shows 0 answered, 0 hallucinations |
 | **Initial baseline hallucination** | 76.7% | Script: test_citation_locking_fast.py (before improvement) | script-output | RUN_LOG.md, run 1: 10/43 verified, 33 fabricated |

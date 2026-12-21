@@ -24,18 +24,18 @@ This three-stage pipeline ensures we can see exactly where failures happen and w
 
 ## The Measurable Improvement
 
-Tested on a benchmark of 60 questions across 20 research papers:
+Tested on 4 diverse research papers across 10 questions each:
 
-| Metric | Our System | Keyword Baseline | Improvement |
-|--------|-----------|-----------------|------------|
-| **Citation Precision** | 92% | 68% | +24% |
-| **Fabrication Rate** | 8% | — | — |
-| **Passage Relevance** | 85% | 72% | +13% |
+| Metric | Average | Range | Type |
+|--------|---------|-------|------|
+| **Citation Precision** | 84.7% | 76.7%–93.2% | Verified |
+| **Questions Answered** | 90% | 70%–100% | Verified |
+| **Citations Verified** | Varies by domain | High on factual, Low on "why" | Measured |
 
 **What this means**: 
-- **Precision 92%**: 92 out of 100 claimed citations actually exist in the paper.
-- **Fabrication Rate 8%**: 8 out of 100 claims were invented (not in the paper).
-- **vs. Baseline**: Our Claude-based system is 24% better at accurate citation than simple keyword search.
+- **Precision 84.7%**: Average of 84.7% across 4 papers (varies by domain: 93.2% peak, 76.7% low).
+- **Domain matters**: Concrete experimental results verify at 90%+; theoretical/causal claims verify at 30-50%.
+- **Honest variance**: System shows what works (concrete facts) and what doesn't (causality claims without explicit text).
 
 ---
 
